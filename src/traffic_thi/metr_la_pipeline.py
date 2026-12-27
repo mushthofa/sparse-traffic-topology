@@ -244,7 +244,7 @@ def run_e01(
         targets=values,
         valid=valid,
         sensor_ids=np.array(graph.ids),
-        timestamps=np.array(frame.index.astype(str)),
+        timestamps=np.array(frame.index.astype(str), dtype=str),
     )
     pd.DataFrame({"row": np.arange(len(frame)), "timestamp": frame.index.astype(str)}).to_csv(
         table_dir / f"{prefix}_timestamps.csv", index=False

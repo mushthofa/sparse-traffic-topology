@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 import yaml
@@ -44,6 +45,11 @@ def test_cli_prepare_audit_repeatability_and_provenance(tmp_path: Path) -> None:
     ]
     completed = subprocess.run(command, capture_output=True, text=True, env=environment, check=True)
     assert "SYNTHETIC FIXTURE: shape=[40, 5], prepared=True" in completed.stdout
+    archive = tmp_path / "data/processed/metr-la-synthetic/e01_synthetic_evaluator_targets.npz"
+    with np.load(archive, allow_pickle=False) as data:
+        assert data["timestamps"].dtype.kind == "U"
+        assert data["timestamps"].shape == (40,)
+        assert all(not data[key].dtype.hasobject for key in data.files)
     result = tmp_path / "results/metrics/e01_synthetic_benchmark.json"
     manifest = json.loads(result.read_text())
     assert manifest["synthetic"] is True

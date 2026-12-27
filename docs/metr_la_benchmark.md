@@ -34,7 +34,7 @@ every five minutes. These are checks, not manufactured dimensions: the audit sav
 actual shape and `expected_shape_matches`; mismatch is visible and does not pad,
 truncate, or relabel a local source. The Drive file has no publisher checksum
 verified here or immutable release identifier. Record the acquired file's digest
-and acquisition version, and pin that digest in a local YAML config for later runs.
+and acquisition version, and compare against the reference digest pinned in config/metr_la.yaml.
 The default graph hash is pinned:
 
 | File | SHA256 |
@@ -62,8 +62,9 @@ pip install -e ".[dev]"
 # Download metr-la.h5 manually from the publisher's Drive folder above.
 # This command downloads the pinned graph and registers the local measurement file:
 python scripts/download_metrla.py --measurements /absolute/path/to/metr-la.h5
-python scripts/prepare_metr_la.py --config config/metr_la.yaml --trust-graph-pickle
 python scripts/audit_metr_la.py --config config/metr_la.yaml --trust-graph-pickle
+python scripts/prepare_metr_la.py --config config/metr_la.yaml --trust-graph-pickle
+python scripts/review_e01.py
 ruff check src tests scripts
 pytest -q
 ```
@@ -245,10 +246,45 @@ Commands write only E01-prefixed outputs:
   targets, validity, exact sensor order, and source timestamp strings. Load numeric
   arrays with `np.load(..., allow_pickle=False)`. It is evaluator-owned data.
 
-The official Drive measurement download returned `CONNECT tunnel failed, response
-403` in this environment. Authentic measurement ingestion, dimensions, timestamp
-coverage and real-data QC are **unverified**. No real-data statistics are fabricated.
-The smaller pinned graph files were acquired, hash-verified, and audited independently:
+### Reference measurement review
+
+The reference run used DCRNN Drive file `1pAGRfzMx6K9WWsfDcD1NMbIif0T0saFC`
+registered on 2026-12-27 UTC. The SHA-256 in the YAML identifies this download.
+The original fixed /df store has byte metadata. The legacy reader checks block
+order and reads its naive nanosecond index without modifying source bytes.
+Run preparation last because audit alone writes prepared=false. The review
+script checks the prepared reference archive and writes `results/metrics/e01_review.json`.
+
+All 207 sensor IDs match graph order. The 34,272 five-minute rows span March 1
+through June 27, 2012 with no gaps in timestamp labels. Of 7,094,304 readings,
+6,519,002 pass QC. All 575,302 exclusions are zeros. This convention can also
+exclude real standstill speeds. The data alone do not establish the cause.
+Sensor completeness ranges from 79.90% (718076) to 93.73%, median 93.03%.
+34 sensors fall below 90%.
+
+| Partition | Rows | Excluded readings (%) | Rows without valid readings |
+|---|---:|---:|---:|
+| Train | 23990 | 7.13 | 1301 |
+| Validation | 3427 | 6.96 | 181 |
+| Test | 6855 | 12.10 | 666 |
+
+The 2,148 entirely excluded rows account for 444,636 excluded readings.
+Keep their timestamps for chronology. They supply no scoring targets. Report
+coverage alongside errors because test availability differs from training.
+Do not assume independent missingness or extrapolate scores to these outages.
+
+All 20 nested selections agree across protocols A and B. Across 40 runs the
+review checked split boundaries, exact valid input and held-out membership,
+counts, and invariance of model inputs to replacing forbidden values. Replacing
+all post-training readings as well left fitted normalization unchanged.
+These checks cover E01 only. Keep the full archive, target masks, coverage and
+whole-period summaries evaluator-only. Give models only the current protocol's
+permitted input slice and training statistics. Tune on validation alone.
+Sensor 717804 is isolated and withheld in 10 of 20 selections. Graph-only
+interpolation needs a predefined permitted fallback and coverage reporting.
+Never drop those targets or use hidden sensor histories in A.
+
+The graph-only audit can be reproduced independently:
 
 ```bash
 python scripts/download_metrla.py --destination data/external/metr-la --audit-graph

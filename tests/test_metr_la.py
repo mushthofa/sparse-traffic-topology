@@ -166,3 +166,24 @@ def test_graph_pickle_requires_trust_and_preserves_direction(tmp_path: Path) -> 
     assert not graph.directed().has_edge("b", "a")
     with pytest.raises(ValueError, match="not distances"):
         load_sensor_graph(path, ["a", "b"], weight_kind="distance")
+
+
+def test_original_byte_metadata(tmp_path):
+    import tables
+
+    from traffic_thi.metr_la import load_measurements
+
+    path = tmp_path / "legacy.h5"
+    with tables.open_file(str(path), "w") as store:
+        group = store.create_group("/", "df")
+        group._v_attrs.pandas_type = b"frame"
+        group._v_attrs.nblocks = 1
+        for name in ("axis0", "block0_items"):
+            store.create_array(group, name, np.array([b"02", b"01"]))
+        axis = store.create_array(group, "axis1", np.array([1330560000000000000]))
+        axis.attrs.kind = b"datetime64"
+        store.create_array(group, "block0_values", np.array([[12.0, 0.0]]))
+    frame = load_measurements(path)
+    assert list(frame.columns) == ["02", "01"]
+    assert frame.index[0] == pd.Timestamp("2012-03-01")
+    assert frame.values.tolist() == [[12.0, 0.0]]

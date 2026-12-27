@@ -33,6 +33,29 @@ def _csv_header(path: Path) -> list[str]:
         return next(csv.reader(stream))
 
 
+def _legacy_metr_frame(path: Path, key: str | None) -> pd.DataFrame:
+    """Read the original DCRNN fixed frame with byte-valued pandas metadata."""
+    import tables
+
+    with tables.open_file(str(path), mode="r") as store:
+        if key not in (None, "df", "/df") or set(store.root._v_children) != {"df"}:
+            raise ValueError("Expected a single legacy /df group")
+        group = store.root.df
+        if (
+            group._v_attrs.pandas_type != b"frame"
+            or group._v_attrs.nblocks != 1
+            or group.axis1.attrs.kind != b"datetime64"
+            or "tz" in group.axis1.attrs
+            or not np.array_equal(group.axis0[:], group.block0_items[:])
+        ):
+            raise ValueError("Unsupported legacy METR-LA layout or sensor order")
+        return pd.DataFrame(
+            group.block0_values[:],
+            index=pd.to_datetime(group.axis1[:], unit="ns"),
+            columns=sensor_ids(group.axis0[:]),
+        )
+
+
 def load_measurements(path: str | Path, *, hdf_key: str | None = None) -> pd.DataFrame:
     """Read a DCRNN HDF DataFrame or timestamp-first wide CSV, preserving order.
 
@@ -41,7 +64,12 @@ def load_measurements(path: str | Path, *, hdf_key: str | None = None) -> pd.Dat
     """
     path = Path(path)
     if path.suffix.lower() in {".h5", ".hdf", ".hdf5"}:
-        frame = pd.read_hdf(path, key=hdf_key)
+        try:
+            frame = pd.read_hdf(path, key=hdf_key)
+        except TypeError as error:
+            if "bytes-like object" not in str(error):
+                raise
+            frame = _legacy_metr_frame(path, hdf_key)
     elif path.suffix.lower() == ".csv":
         ids = sensor_ids(_csv_header(path)[1:])
         frame = pd.read_csv(path, index_col=0)

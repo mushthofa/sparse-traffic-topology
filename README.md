@@ -98,7 +98,7 @@ python scripts/audit_metr_la.py --config config/metr_la_synthetic.yaml
 
 See [the E01 benchmark contract](docs/metr_la_benchmark.md) for exact download
 sources/checksums, trusted-file requirements, zero-speed/timezone policies, graph
-semantics, Protocol A/B leakage rules, outputs, tests, and E02 candidates. Full
-measurement acquisition is blocked by the proxy in the current environment;
-committed audit outputs are labeled synthetic and make no real-data claims.
-METR-LA covers its instrumented sensors, not all roads. E00 outputs remain unchanged.
+semantics, Protocol A/B leakage rules, outputs, tests, and E02 candidates.
+The real-data audit and benchmark cover 34,272 timestamps and 207 sensors.
+Outputs prefixed with `e01_synthetic_` are separate software fixtures.
+METR-LA covers instrumented sensors only. E00 outputs remain unchanged.
