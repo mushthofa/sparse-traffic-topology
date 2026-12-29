@@ -1,7 +1,9 @@
 # AGENTS.md — Research Repository Instructions
 
 ## Mission
-Develop a reproducible applied-mathematics/network-science paper on sparse urban traffic reconstruction, persistent topology, and road criticality using METR-LA and Bandung Google Maps/OSM data.
+Study when persistent congestion topology adds information about road-segment closure impacts in Bandung. RQ1 and RQ3 are primary; RQ2 supports interpretation across traffic regimes. METR-LA supports controlled observation studies.
+
+Use the [research roadmap](docs/research/roadmap.md) for scientific scope and the [experiment registry](docs/experiment_registry.md) for the active issue. Claude Code implements the issue. Codex designs technical contracts and independently reviews all Claude changes at a recorded SHA. ChatGPT evaluates scientific conclusions. The PI decides acceptance and merge. Record evidence and decisions on the issue or PR; recheck affected findings after revisions.
 
 ## Non-negotiable rules
 1. **Never modify files under `data/raw/`.** Treat them as immutable evidence.
