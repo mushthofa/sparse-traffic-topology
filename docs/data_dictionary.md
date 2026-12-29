@@ -32,3 +32,40 @@ ratios are excluded explicitly; no row is dropped from the audit output.
 `moderate` profile accepts route ratios from 0.7 through 1.5; the sensitivity report also
 applies a `strict` range of 0.8 through 1.25. E00 additionally publishes integrity checks,
 per-time-state log-stress summaries, and sampled-versus-population highway-class shares.
+
+## E06 pilot outputs
+
+`results/tables/e06_pilot_state_support.csv` is keyed by `state`, `domain`, `projection`, `view`.
+`observed` uses accepted measurements only; `observed_plus_imputed` adds existing model values.
+The full network is audited for `observed` only. All fractions state their denominator below.
+
+| Column | Meaning |
+|---|---|
+| `status` | `computed`, or `empty` when no road is active; a failed view aborts the run |
+| `n_domain_roads` | all directed roads in the domain, including self-loops; denominator of `fraction_domain_*` |
+| `n_accepted`, `n_excluded`, `n_unsampled` | QC status; sums to `n_domain_roads` and is the same in both views |
+| `n_self_loops` | roads with `u = v`; always without a usable value |
+| `n_measured_values`, `n_imputed_values_used` | roads with a usable score in this view, before the threshold |
+| `n_without_value_in_view` | roads with no score in this view; never treated as zero stress |
+| `n_active_*` | roads with score at least `a`, by provenance; `fraction_active_imputed` uses `n_active_roads` |
+| `n_active_adjacencies` | interaction-graph edges between active roads |
+| `n_adjacencies_measured_measured`, `n_adjacencies_with_imputed` | those edges split by endpoint provenance |
+| `score_min_active`, `score_max_active` | range of active scores; missing when no road is active |
+| `n_distinct_active_scores`, `n_active_roads_in_ties`, `largest_tie_group` | exact floating-point ties among active roads; a tied road shares its score with at least one other |
+| `components_at_a`, `cycle_rank_at_a`, `triangles_at_a` | components, raw graph cycle rank and triangles once all active roads have entered |
+| `betti1_at_a` | H1 rank at `a` after filling triangles |
+| `h0_positive_bars`, `h1_positive_bars` | clipped bars with positive length; tied births and deaths of zero length are not counted |
+| `h1_essential_bars_at_a` | H1 bars still alive at `a`, clipped to end there |
+| `h1_bars_born_at_imputed_level` | H1 bars whose birth equals an imputed score |
+| `tp0`, `tp1` | summed clipped bar lengths, in natural-log travel-time ratio; `tp0` includes essential bars |
+| `oracle_abs_error` | largest TP0/TP1 difference from an independent threshold integration |
+| `h1_zero_reason` | why there is no positive H1: `no_active_roads`, `no_adjacent_active_roads`, `acyclic_interaction_graph` or `cycles_filled_or_zero_length`; blank when H1 exists |
+
+`results/metrics/e06_pilot_intervals.csv` stores bars as `birth > death`, clipped to `[a, b]`, with
+identical bars combined in `multiplicity`.
+
+`results/tables/e06_pilot_road_support.csv` has one row per sampled road. `detour_time_s` is the
+shortest OSM-reference path after deleting only that directed road. `extra_roads_for_loop` is the
+fewest further streets needed for a chordless loop of at least four streets.
+`streets_to_nearest_accepted_road` counts streets between the closest endpoints. Missing values
+mean that no such path exists, or that the road is a self-loop.

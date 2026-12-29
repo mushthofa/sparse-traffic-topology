@@ -95,3 +95,13 @@ semantics, Protocol A/B leakage rules, outputs, tests, and E02 candidates.
 The real-data audit and benchmark cover 34,272 timestamps and 207 sensors.
 Outputs prefixed with `e01_synthetic_` are separate software fixtures.
 METR-LA covers instrumented sensors only. E00 outputs remain unchanged.
+
+## E06 Bandung feasibility pilot
+
+```bash
+python scripts/audit_e06_bandung.py
+```
+
+The pilot audits whether accepted Bandung measurements support H1 analysis. They do not: no two
+sampled roads share an intersection, so measured H1 is zero in all 21 states. See the
+[pilot report](docs/experiments/e06_pilot_report.md) for the paired imputation comparison and options.

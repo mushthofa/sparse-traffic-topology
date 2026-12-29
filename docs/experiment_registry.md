@@ -10,6 +10,7 @@ The [post-DR-02 roadmap](research/roadmap.md) defines execution order and accept
 | E03 | Graph reconstruction CV | MAE/RMSE/R2 by sample density |
 | E04 | Spatial-block / road-class CV | generalization metrics |
 | E05 | Topology fidelity under sparse sensing | diagram distances, Betti curves, pTHI error |
+| E06 pilot | Bandung observed-support audit ([report](experiments/e06_pilot_report.md)); awaiting review and PI decision | state support table, intervals, support map |
 | E06 | Bandung 21-state persistent topology | D0/D1, TP0/TP1, pTHI, distance matrix |
 | E07 | Topological road criticality | C_topo rankings/maps |
 | E08 | Blockage validation | OD delay, efficiency loss, rank metrics |

@@ -364,6 +364,10 @@ def main() -> None:
     imputed = provenance[provenance["value_source"].eq("imputed")]
     levels = imputed.groupby("timestamp_label")["score"].agg(["min", "max", "size"]).loc[states]
     usable = support[support["ever_accepted"]]
+    mixed = table[table["view"].eq("observed_plus_imputed")]
+    constant_field_gap = (
+        mixed["tp1"] - mixed["betti1_at_a"] * mixed["state"].map(levels["max"])
+    ).abs()
     summary = {}
     for (name, projection, view), group in table.groupby(["domain", "projection", "view"]):
         summary[f"{name}/{projection}/{view}"] = {
@@ -439,6 +443,10 @@ def main() -> None:
                 "log_stress_by_state": {s: float(v) for s, v in levels["min"].items()},
                 "max_within_state_range": float((levels["max"] - levels["min"]).max()),
                 "roads_per_state": int(levels["size"].iloc[0]),
+                # Zero means mixed-view TP1 is (loops in the street layout) x (one scalar).
+                "max_abs_tp1_minus_betti1_times_level": {
+                    p: float(g.max()) for p, g in constant_field_gap.groupby(mixed["projection"])
+                },
             },
             "query_timestamp_differs_from_label_states": sorted(
                 raw.loc[raw["query_timestamp_iso"].ne(raw["timestamp_iso"]), "timestamp_label"]

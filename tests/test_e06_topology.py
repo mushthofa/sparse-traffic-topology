@@ -2,6 +2,7 @@
 
 import math
 from itertools import product
+from pathlib import Path
 
 import networkx as nx
 import numpy as np
@@ -163,6 +164,7 @@ def _tables() -> tuple[pd.DataFrame, pd.DataFrame]:
         timestamp_label="t",
         osm_time_s=1.0,
         dynamic_time_s=[2.0, 9.0, 1.5, 1.5, 1.5],
+        multiplier_used=[2.0, 9.0, 1.5, 1.5, 1.5],
         source=["google", "google", "model", "model", "model"],
     )
     audited = dynamic.iloc[[0, 1, 3]][["u", "v", "key", "timestamp_label"]].assign(
@@ -186,6 +188,22 @@ def test_provenance_never_scores_rejected_or_missing_values() -> None:
     assert out.loc[3, "score"] == pytest.approx(math.log(1.5))
     with pytest.raises(ValueError, match="missing"):
         build_provenance(audited, dynamic.iloc[1:], imputed_source="model")
+
+
+def test_constant_imputation_stays_exactly_tied() -> None:
+    audited, dynamic = _tables()
+    baseline = np.random.default_rng(1).uniform(1, 30, 500)
+    extra = pd.DataFrame({"u": range(100, 600), "v": range(1100, 1600), "key": 0}).assign(
+        timestamp_label="t", osm_time_s=baseline, dynamic_time_s=baseline * 1.646903,
+        multiplier_used=1.646903, source="model",
+    )
+    ratio = extra["dynamic_time_s"] / extra["osm_time_s"]
+    assert ratio.nunique() > 1  # the hazard: division alone splits the tie
+    out = build_provenance(audited, pd.concat([dynamic, extra]), imputed_source="model")
+    assert out["score"].iloc[5:].nunique() == 1
+    extra["multiplier_used"] = 1.7
+    with pytest.raises(ValueError, match="disagree"):
+        build_provenance(audited, pd.concat([dynamic, extra]), imputed_source="model")
 
 
 def test_sparse_and_mixed_views_count_provenance() -> None:
@@ -213,3 +231,14 @@ def test_corridor_requires_both_endpoints_and_breaks_ties_by_road() -> None:
     assert result["anchor_road"] == (0, 1, 0)
     assert result["always_accepted_inside"] == 2
     assert result["roads"] == [(0, 1, 0), (2, 3, 0)]
+
+
+def test_committed_bandung_sample_has_no_adjacent_roads() -> None:
+    root = Path(__file__).resolve().parents[1]
+    observed = pd.read_csv(root / "data/processed/bandung_observed_v1.csv")
+    assert observed["qc_included"].value_counts().to_dict() == {True: 1661, False: 439}
+    key = ["u", "v", "key"]
+    roads = [tuple(r) for r in observed[key].drop_duplicates().to_numpy().tolist()]
+    assert len(roads) == 100
+    assert shared_intersection_pairs(roads) == []
+    assert directed_movements(roads, allow_uturn=True) == []

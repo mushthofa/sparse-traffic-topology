@@ -73,9 +73,12 @@ def build_provenance(
     out["value_source"] = np.select([measured, imputed], ["measured", "imputed"], "unavailable")
     out["score"] = np.nan
     out.loc[measured, "score"] = merged.loc[measured, "log_stress"]
-    out.loc[imputed, "score"] = np.log(
-        merged.loc[imputed, "dynamic_time_s"] / merged.loc[imputed, "osm_time_s"]
-    )
+    # Use the stored multiplier: recomputing time / baseline adds ~1e-16 noise that breaks ties.
+    ratio = merged.loc[imputed, "dynamic_time_s"] / merged.loc[imputed, "osm_time_s"]
+    multiplier = merged.loc[imputed, "multiplier_used"]
+    if not np.allclose(ratio, multiplier, rtol=1e-9, atol=0):
+        raise ValueError("Imputed times disagree with their stored multipliers")
+    out.loc[imputed, "score"] = np.log(multiplier)
     out["qc_exclusion_reasons"] = merged["qc_exclusion_reasons"].fillna("")
     out["self_loop"] = loop
     return out
