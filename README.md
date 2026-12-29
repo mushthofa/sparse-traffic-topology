@@ -7,7 +7,7 @@ Reproducible research repository for sparse urban traffic reconstruction, persis
 
 ## Core research question
 
-Can sparse traffic observations recover the persistent topology of a large urban road network well enough to identify road segments whose disruption produces disproportionate network-wide impact?
+When does persistent congestion topology add information about road-segment closure impacts beyond traffic intensity, percolation, and classical route redundancy?
 
 ## Repository layout
 
@@ -36,14 +36,7 @@ Raw files are immutable. Any cleaning, QC filtering, reconstruction, or topology
 
 ## Research stages
 
-1. Data audit and route-consistency QC.
-2. METR-LA benchmark preparation.
-3. Sparse spatiotemporal graph-signal reconstruction.
-4. Reconstruction validation and sampling-density experiments.
-5. Persistent topology: persistence diagrams, Betti curves, total persistence, pTHI.
-6. Topological road criticality by perturbation.
-7. Road-blockage / OD travel-time / efficiency validation.
-8. Robustness, ablations, and publication figures.
+E00 and E01 provide the audited data foundations. The active paper follows the Bandung feasibility pilot (E06), segment criticality (E07), closure outcomes (E08), incremental value (E09), sensitivity (E10), and publication (E11). E02–E05 remain available for targeted reconstruction questions. See the [research roadmap](docs/research/roadmap.md) for scientific acceptance criteria and team responsibilities.
 
 ## Reproducibility rules
 

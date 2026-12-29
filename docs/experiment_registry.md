@@ -1,5 +1,7 @@
 # Experiment registry
 
+The [post-DR-02 roadmap](research/roadmap.md) defines execution order and acceptance criteria. E00–E01 are complete. E02–E05 are deferred unless the feasibility audit identifies a data need. Begin with the E06 Bandung observation-support pilot, then proceed through E07–E11 following PI review. RQ1 and RQ3 are primary. RQ2 supports interpretation across traffic regimes.
+
 | ID | Experiment | Primary outputs |
 |---|---|---|
 | E00 | Bandung data audit + route QC | QC table, exclusion report, distributions |
