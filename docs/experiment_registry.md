@@ -17,4 +17,8 @@ The [post-DR-02 roadmap](research/roadmap.md) defines execution order and accept
 | E10 | Sensitivity / ablation | robustness tables |
 | E11 | Publication regeneration | final figures/tables |
 
+## Active milestone
+
+**E06 Bandung feasibility pilot** — implementation submitted for technical review in [PR #8](https://github.com/mushthofa/sparse-traffic-topology/pull/8) against [Issue #7](https://github.com/mushthofa/sparse-traffic-topology/issues/7). The linked PR tracks review progress. Record the PI decision and next action here after scientific review.
+
 Every experiment must save its configuration, seed, metrics, and software version information.
