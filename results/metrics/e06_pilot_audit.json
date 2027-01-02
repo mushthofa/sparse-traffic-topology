@@ -1,0 +1,483 @@
+{
+  "coefficient_field": 2,
+  "config": {
+    "base_config": "config/default.yaml",
+    "corridor": {
+      "side_m": 2500.0
+    },
+    "expected": {
+      "excluded": 439,
+      "included": 1661,
+      "records": 2100,
+      "sampled_roads": 100,
+      "states": 21
+    },
+    "experiment_id": "E06-pilot",
+    "filtration": {
+      "a": 0.0,
+      "b": 2.302585092994046,
+      "units": "natural-log ratio of travel time to OSM reference time (dimensionless)"
+    },
+    "inputs": {
+      "dynamic_edges": "data/raw/bandung/full_dynamic_edges.csv.gz",
+      "google_samples": "data/raw/bandung/google_edge_samples.csv",
+      "graphml": "data/raw/bandung/bandung_itb_rect_with_dynamic.graphml.xml.gz",
+      "observed": "data/processed/bandung_observed_v1.csv",
+      "sampled_edges": "data/raw/bandung/sampled_edges.csv"
+    },
+    "masking": {
+      "excluded_without_model_value": "unavailable",
+      "imputed_source": "imputed_model_a",
+      "self_loops": "unavailable"
+    },
+    "oracle_tolerance": 1e-09,
+    "projections": {
+      "directed_movement": {
+        "allow_uturn": false,
+        "rule": "consecutive roads (u,v,k)->(v,w,l) with w != u",
+        "symmetrization": "weak"
+      },
+      "shared_intersection": {
+        "rule": "roads adjacent when they share at least one endpoint; direction is discarded"
+      }
+    },
+    "worked_state": "mon_17"
+  },
+  "domain_file": "results/metrics/e06_pilot_domain.json",
+  "essential_bar_convention": "alive at a: clipped to die at a, flagged essential_at_a",
+  "experiment_id": "E06-pilot",
+  "fixtures": {
+    "filled_triangle": {
+      "cycle_rank": 1,
+      "tp1": 0.0
+    },
+    "isolated_two_way_four_leg_junction_h1_bars": {
+      "directed_movement": 5,
+      "shared_intersection": 0
+    },
+    "one_way_head_to_head_adjacencies": {
+      "directed_movement": 0,
+      "shared_intersection": 1
+    },
+    "square": {
+      "deletions": [
+        {
+          "deleted_road": [
+            1,
+            2
+          ],
+          "delta_tp1_ph": 0.4,
+          "delta_tp1_widest_path": 0.4,
+          "w1_linf": 0.2
+        },
+        {
+          "deleted_road": [
+            2,
+            3
+          ],
+          "delta_tp1_ph": 0.4,
+          "delta_tp1_widest_path": 0.4,
+          "w1_linf": 0.2
+        },
+        {
+          "deleted_road": [
+            3,
+            4
+          ],
+          "delta_tp1_ph": 0.4,
+          "delta_tp1_widest_path": 0.4,
+          "w1_linf": 0.2
+        },
+        {
+          "deleted_road": [
+            4,
+            1
+          ],
+          "delta_tp1_ph": 0.4,
+          "delta_tp1_widest_path": 0.4,
+          "w1_linf": 0.2
+        }
+      ],
+      "scores": [
+        0.9,
+        0.8,
+        0.7,
+        0.4
+      ],
+      "tp1": 0.4
+    },
+    "square_all_tied": {
+      "deletions": [
+        {
+          "deleted_road": [
+            1,
+            2
+          ],
+          "delta_tp1_ph": 0.5,
+          "delta_tp1_widest_path": 0.5,
+          "w1_linf": 0.25
+        },
+        {
+          "deleted_road": [
+            2,
+            3
+          ],
+          "delta_tp1_ph": 0.5,
+          "delta_tp1_widest_path": 0.5,
+          "w1_linf": 0.25
+        },
+        {
+          "deleted_road": [
+            3,
+            4
+          ],
+          "delta_tp1_ph": 0.5,
+          "delta_tp1_widest_path": 0.5,
+          "w1_linf": 0.25
+        },
+        {
+          "deleted_road": [
+            4,
+            1
+          ],
+          "delta_tp1_ph": 0.5,
+          "delta_tp1_widest_path": 0.5,
+          "w1_linf": 0.25
+        }
+      ],
+      "scores": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tp1": 0.5
+    },
+    "square_with_reverse_and_parallel_road_tp1": 0.4,
+    "tree_tp1": 0.0,
+    "window": [
+      0.0,
+      1.0
+    ]
+  },
+  "imputed_field": {
+    "log_stress_by_state": {
+      "fri_01": 0.41141747739771645,
+      "fri_07": 0.4404378170404817,
+      "fri_17": 0.4396424295218715,
+      "mon_01": 0.4130829450890815,
+      "mon_07": 0.4386741505792601,
+      "mon_17": 0.49889667019191075,
+      "sat_01": 0.39747295703430524,
+      "sat_07": 0.4497754602540764,
+      "sat_17": 0.5142678576823021,
+      "sun_01": 0.405061412270926,
+      "sun_07": 0.42252240071079866,
+      "sun_17": 0.4694177510382581,
+      "thu_01": 0.41114869726230874,
+      "thu_07": 0.42760958144582645,
+      "thu_17": 0.47230606894523225,
+      "tue_01": 0.3873748902315658,
+      "tue_07": 0.44024984349277796,
+      "tue_17": 0.46516220416378856,
+      "wed_01": 0.41141747739771645,
+      "wed_07": 0.43315716902074597,
+      "wed_17": 0.4583205458535252
+    },
+    "max_abs_tp1_minus_betti1_times_level": {
+      "directed_movement": 1.9710116637113515,
+      "shared_intersection": 0.0
+    },
+    "max_within_state_range": 0.0,
+    "roads_per_state": 58036
+  },
+  "input_sha256": {
+    "data/processed/bandung_observed_v1.csv": "6b8ef3148cb7076edab743c083f8f2ba3c84ec33d47d17305d99af7f61a09622",
+    "data/raw/bandung/bandung_itb_rect_with_dynamic.graphml.xml.gz": "57046d94c5bbd4e783e594bc3298b5c6592cd63bfa3a46ea6296d0d56b90c0f2",
+    "data/raw/bandung/full_dynamic_edges.csv.gz": "016455eff7e217a6b2e10eee318d79e9adad638b85cbd62b5287ad3965f06a24",
+    "data/raw/bandung/google_edge_samples.csv": "449f5c654cde0f363c38a6ba34bd03e28aa4f3e562ffecef0e22eaeba5dc819b",
+    "data/raw/bandung/sampled_edges.csv": "b0b11bc7d4bf64c39170fb84b91ea3cfa7aae96985b7958775af5ad3ecfa9984"
+  },
+  "intervals_file": "results/metrics/e06_pilot_intervals.csv",
+  "issue": 7,
+  "joins": {
+    "dynamic_road_states": 1222179,
+    "dynamic_roads": 58199,
+    "dynamic_roads_missing_from_graph": 0,
+    "excluded_road_states_with_model_value": 0,
+    "graph_nodes": 25304,
+    "graph_roads": 58199,
+    "graph_roads_missing_from_dynamic": 0,
+    "nodes_missing_coordinates": 0,
+    "road_pairs_with_parallel_keys": 379,
+    "roads_with_reverse": 53810,
+    "sampled_road_states_matched_in_dynamic": 2100,
+    "sampled_roads_missing_from_graph": 0,
+    "sampled_roads_with_sampled_reverse": 0,
+    "sampled_self_loops": 1,
+    "self_loops": 64,
+    "value_source_road_states": {
+      "imputed": 1218756,
+      "measured": 1661,
+      "unavailable": 1762
+    }
+  },
+  "max_oracle_abs_error": 2.2737367544323206e-13,
+  "observed_support": {
+    "accepted_log_stress_range": [
+      -1.0802825192769858,
+      2.200343113219948
+    ],
+    "accepted_measurements_below_a": 154,
+    "accepted_roads_with_directed_alternative": 53,
+    "accepted_roads_without_chordless_loop": 27,
+    "accepted_roads_without_temporal_variation": 48,
+    "adjacent_pairs_among_sampled_roads": 0,
+    "distinct_endpoints_of_sampled_roads": 199,
+    "ever_accepted_roads": 80,
+    "expected_adjacent_pairs_uniform_sample": 0.6726959564036196,
+    "extra_roads_for_loop_quantiles": {
+      "0": 3.0,
+      "0.25": 3.0,
+      "0.5": 5.0,
+      "0.75": 9.0,
+      "1": 26.0
+    },
+    "median_detour_ratio": 3.9994445784340216,
+    "streets_to_nearest_accepted_road_quantiles": {
+      "0": 1.0,
+      "0.25": 8.0,
+      "0.5": 14.5,
+      "0.75": 18.5,
+      "1": 32.0
+    }
+  },
+  "qc_profile": {
+    "route_ratio_max": 1.5,
+    "route_ratio_min": 0.7
+  },
+  "query_timestamp_differs_from_label_states": [
+    "mon_01"
+  ],
+  "reconciliation": {
+    "accepted_by_state": {
+      "fri_01": 79,
+      "fri_07": 80,
+      "fri_17": 79,
+      "mon_01": 79,
+      "mon_07": 79,
+      "mon_17": 79,
+      "sat_01": 79,
+      "sat_07": 79,
+      "sat_17": 79,
+      "sun_01": 79,
+      "sun_07": 79,
+      "sun_17": 79,
+      "thu_01": 79,
+      "thu_07": 79,
+      "thu_17": 79,
+      "tue_01": 79,
+      "tue_07": 79,
+      "tue_17": 79,
+      "wed_01": 79,
+      "wed_07": 80,
+      "wed_17": 79
+    },
+    "actual": {
+      "excluded": 439,
+      "included": 1661,
+      "records": 2100,
+      "sampled_roads": 100,
+      "states": 21
+    },
+    "checks": {
+      "exclusion_reasons_match_recomputation": true,
+      "log_stress_matches_recomputation": true,
+      "qc_included_matches_recomputation": true,
+      "same_road_state_keys_as_raw": true,
+      "totals_match_issue": true
+    },
+    "exclusion_reason_combinations": {
+      "invalid_google_distance;invalid_google_time;self_loop": 21,
+      "route_ratio_above_max": 313,
+      "route_ratio_below_min": 105
+    },
+    "exclusion_reason_counts_overlapping": {
+      "invalid_google_distance": 21,
+      "invalid_google_time": 21,
+      "route_ratio_above_max": 313,
+      "route_ratio_below_min": 105,
+      "self_loop": 21
+    }
+  },
+  "seed": 42,
+  "seed_note": "no stochastic step in the runner",
+  "software": {
+    "gudhi": "3.13.0",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "3.14.4",
+    "scipy": "1.18.1"
+  },
+  "summary": {
+    "corridor/directed_movement/observed": {
+      "cycle_rank_at_a_max": 0.0,
+      "cycle_rank_at_a_min": 0.0,
+      "h1_positive_bars_max": 0.0,
+      "h1_positive_bars_min": 0.0,
+      "h1_positive_states": 0,
+      "n_active_adjacencies_max": 0.0,
+      "n_active_adjacencies_min": 0.0,
+      "n_active_roads_max": 5.0,
+      "n_active_roads_min": 4.0,
+      "states_evaluated": 21,
+      "tp0_max": 2.3441622751307416,
+      "tp0_min": 1.571117229452275,
+      "tp1_max": 0.0,
+      "tp1_min": 0.0
+    },
+    "corridor/directed_movement/observed_plus_imputed": {
+      "cycle_rank_at_a_max": 4026.0,
+      "cycle_rank_at_a_min": 4023.0,
+      "h1_positive_bars_max": 3911.0,
+      "h1_positive_bars_min": 3908.0,
+      "h1_positive_states": 21,
+      "n_active_adjacencies_max": 8779.0,
+      "n_active_adjacencies_min": 8775.0,
+      "n_active_roads_max": 4763.0,
+      "n_active_roads_min": 4762.0,
+      "states_evaluated": 21,
+      "tp0_max": 5.258289706084737,
+      "tp0_min": 4.2431459664788465,
+      "tp1_max": 2009.4078662721986,
+      "tp1_min": 1513.6215541505405
+    },
+    "corridor/shared_intersection/observed": {
+      "cycle_rank_at_a_max": 0.0,
+      "cycle_rank_at_a_min": 0.0,
+      "h1_positive_bars_max": 0.0,
+      "h1_positive_bars_min": 0.0,
+      "h1_positive_states": 0,
+      "n_active_adjacencies_max": 0.0,
+      "n_active_adjacencies_min": 0.0,
+      "n_active_roads_max": 5.0,
+      "n_active_roads_min": 4.0,
+      "states_evaluated": 21,
+      "tp0_max": 2.3441622751307416,
+      "tp0_min": 1.571117229452275,
+      "tp1_max": 0.0,
+      "tp1_min": 0.0
+    },
+    "corridor/shared_intersection/observed_plus_imputed": {
+      "cycle_rank_at_a_max": 15128.0,
+      "cycle_rank_at_a_min": 15120.0,
+      "h1_positive_bars_max": 414.0,
+      "h1_positive_bars_min": 414.0,
+      "h1_positive_states": 21,
+      "n_active_adjacencies_max": 19886.0,
+      "n_active_adjacencies_min": 19877.0,
+      "n_active_roads_max": 4763.0,
+      "n_active_roads_min": 4762.0,
+      "states_evaluated": 21,
+      "tp0_max": 2.8618040281952513,
+      "tp0_min": 2.3062715153210176,
+      "tp1_max": 212.90689308047308,
+      "tp1_min": 160.37320455586823
+    },
+    "full_network/directed_movement/observed": {
+      "cycle_rank_at_a_max": 0.0,
+      "cycle_rank_at_a_min": 0.0,
+      "h1_positive_bars_max": 0.0,
+      "h1_positive_bars_min": 0.0,
+      "h1_positive_states": 0,
+      "n_active_adjacencies_max": 0.0,
+      "n_active_adjacencies_min": 0.0,
+      "n_active_roads_max": 74.0,
+      "n_active_roads_min": 69.0,
+      "states_evaluated": 21,
+      "tp0_max": 39.41388141102902,
+      "tp0_min": 29.74733013434987,
+      "tp1_max": 0.0,
+      "tp1_min": 0.0
+    },
+    "full_network/shared_intersection/observed": {
+      "cycle_rank_at_a_max": 0.0,
+      "cycle_rank_at_a_min": 0.0,
+      "h1_positive_bars_max": 0.0,
+      "h1_positive_bars_min": 0.0,
+      "h1_positive_states": 0,
+      "n_active_adjacencies_max": 0.0,
+      "n_active_adjacencies_min": 0.0,
+      "n_active_roads_max": 74.0,
+      "n_active_roads_min": 69.0,
+      "states_evaluated": 21,
+      "tp0_max": 39.41388141102902,
+      "tp0_min": 29.74733013434987,
+      "tp1_max": 0.0,
+      "tp1_min": 0.0
+    }
+  },
+  "traces": {
+    "accepted": {
+      "dynamic_table_source": "google",
+      "dynamic_time_s": 19.0,
+      "google_time_s": 19.0,
+      "in_corridor": true,
+      "log_stress": -0.11236705592683306,
+      "osm_time_s": 21.2595463627754,
+      "qc_exclusion_reasons": "",
+      "qc_status": "accepted",
+      "road": [
+        2255972088,
+        2255972096,
+        0
+      ],
+      "route_ratio": 0.9677407936490139,
+      "score_used": -0.11236705592683306,
+      "state": "mon_17",
+      "value_source": "measured"
+    },
+    "excluded": {
+      "dynamic_table_source": "google",
+      "dynamic_time_s": 242.0,
+      "google_time_s": 242.0,
+      "in_corridor": true,
+      "log_stress": 3.159437196746718,
+      "osm_time_s": 10.272809285331718,
+      "qc_exclusion_reasons": "route_ratio_above_max",
+      "qc_status": "excluded",
+      "road": [
+        5460962209,
+        4116932146,
+        0
+      ],
+      "route_ratio": 14.884745117431656,
+      "score_used": null,
+      "state": "mon_17",
+      "value_source": "unavailable"
+    },
+    "imputed": {
+      "dynamic_table_source": "imputed_model_a",
+      "dynamic_time_s": 35.85799624976409,
+      "in_corridor": true,
+      "osm_time_s": 21.772983655567742,
+      "qc_exclusion_reasons": "",
+      "qc_status": "unsampled",
+      "road": [
+        35137788,
+        4681201333,
+        0
+      ],
+      "score_used": 0.49889667019191075,
+      "state": "mon_17",
+      "value_source": "imputed"
+    }
+  },
+  "view_counts": {
+    "computed": 126,
+    "empty": 0,
+    "failed": 0,
+    "failure_policy": "any failed view aborts the run"
+  }
+}

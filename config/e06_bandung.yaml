@@ -1,0 +1,51 @@
+# E06 pilot: observed support for congestion cycles in Bandung (issue #7).
+# QC bounds, time states, coefficient field and seed are inherited from base_config.
+experiment_id: E06-pilot
+base_config: config/default.yaml
+
+inputs:
+  observed: data/processed/bandung_observed_v1.csv
+  google_samples: data/raw/bandung/google_edge_samples.csv
+  sampled_edges: data/raw/bandung/sampled_edges.csv
+  dynamic_edges: data/raw/bandung/full_dynamic_edges.csv.gz
+  graphml: data/raw/bandung/bandung_itb_rect_with_dynamic.graphml.xml.gz
+
+expected:
+  records: 2100
+  included: 1661
+  excluded: 439
+  sampled_roads: 100
+  states: 21
+
+masking:
+  imputed_source: imputed_model_a
+  # QC-excluded measurements are never scored. They become imputed only if the dynamic
+  # table supplies a model value; otherwise the road is unavailable in that state.
+  excluded_without_model_value: unavailable
+  self_loops: unavailable   # same policy as E00 remove_self_loops, applied to every view
+
+projections:
+  shared_intersection:
+    rule: roads adjacent when they share at least one endpoint; direction is discarded
+  directed_movement:
+    rule: consecutive roads (u,v,k)->(v,w,l) with w != u
+    allow_uturn: false
+    symmetrization: weak    # adjacent when a movement exists in either order
+
+filtration:
+  # Common to every state, domain, projection and view; fixed before any H1 was computed.
+  # a = 0: Google time equals the OSM reference time, so only slower roads activate.
+  # b = ln(10): above the largest accepted log-stress (2.2003), so no birth is clipped.
+  a: 0.0
+  b: 2.302585092994046
+  units: natural-log ratio of travel time to OSM reference time (dimensionless)
+
+corridor:
+  # Geometry and QC coverage only: a square window centred on the chord midpoint of an
+  # always-accepted sampled road, maximising the number of always-accepted sampled roads
+  # with both endpoints inside. Ties: smaller summed midpoint distance, then road ID.
+  # Side: smallest of 1.0/1.5/2.0/2.5/3.0 km with a unique best window in a coverage-only scan.
+  side_m: 2500.0
+
+worked_state: mon_17        # first evening-peak state in the E00 order
+oracle_tolerance: 1.0e-9
