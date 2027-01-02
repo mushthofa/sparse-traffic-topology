@@ -1,0 +1,52 @@
+# B5 preflight (issue #10): two passes over the committed 24-road list.
+# Live requests are refused until every field under `approval` is filled from a PI decision.
+experiment_id: b5-preflight
+issue: 10
+candidate: B5
+base_config: config/default.yaml
+inputs:
+  road_list: results/tables/sampling_road_list.csv
+  topology: results/metrics/sampling_topology.json
+  map: results/figures/sampling_corridors.svg
+  design: docs/experiments/bandung_sampling_design.md
+
+approval:
+  reference: null           # link to the PI's written decision
+  date: null                # approved weekday, YYYY-MM-DD
+  max_requests: null        # all attempts over both passes, retries included
+  max_retries_per_query: null
+  terms_reference: null     # link to the decision on provider terms (storage and OSM comparison)
+
+retention:                  # change only as the terms decision allows
+  store_time_and_distance: false
+  compare_route_with_osm: false   # false means alignment stays "unverified"
+  # Returned route geometry is never written to disk.
+
+schedule:
+  timezone: Asia/Jakarta
+  proposed_date: "2027-01-07"     # used for the dry run only
+  passes:
+    - {name: am_peak, start: "07:00", regime: peak}
+    - {name: late_morning, start: "10:00", regime: off_peak}
+  start_tolerance_min: 10
+  target_duration_min: 5
+  hard_stop_min: 10               # later roads stay "unattempted"
+
+provider:
+  name: Google Maps Platform
+  product: Routes API, Compute Routes
+  endpoint: https://routes.googleapis.com/directions/v2:computeRoutes
+  credential_variable: GOOGLE_MAPS_API_KEY
+  timeout_s: 20
+  retry_wait_s: 3
+  body:                           # identical for every query; departureTime is omitted = now
+    travelMode: DRIVE
+    routingPreference: TRAFFIC_AWARE_OPTIMAL
+    computeAlternativeRoutes: false
+    languageCode: en
+    units: METRIC
+
+alignment:                        # design judgements, not provider guarantees
+  tolerance_m: 20.0
+osm_check:
+  endpoint: https://overpass-api.de/api/interpreter

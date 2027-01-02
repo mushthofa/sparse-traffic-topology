@@ -115,3 +115,8 @@ python scripts/design_bandung_sampling.py
 Selects connected road lists for future measurement and checks, with equal synthetic stress, that
 they could support H1. It collects no data. See the
 [sampling design](docs/experiments/bandung_sampling_design.md) for the recommended corridor.
+
+## B5 preflight
+
+`python scripts/run_b5_preflight.py` plans two measurement passes and sends nothing. Live passes need
+a recorded PI approval. See the [protocol](docs/experiments/b5_preflight_protocol.md).

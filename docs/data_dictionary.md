@@ -103,3 +103,22 @@ exit). `blocks` names the street blocks. `measurement_priority` is 1 for the sel
 circuit and `full_list` keeps every road. `forward_strand_intact` and `reverse_strand_intact` test the
 selected circuit in each direction. `other_physical_support` counts other complete circuits.
 `sampling_synthetic_intervals.csv`: clipped bars with `multiplicity`.
+
+## B5 preflight outputs
+
+`b5_preflight_observations_<pass>.csv` has one row per scheduled road, keyed by
+`(u, v, key, timestamp_label)`, including errors and `unattempted` roads.
+
+| Column | Meaning |
+|---|---|
+| `status` | `ok`, `no_route`, `malformed_response`, `http_<code>`, `connection_error`, `interrupted` or `unattempted` |
+| `attempts`, `request_timestamp_iso` | attempts made, and time of the last one |
+| `google_*`, `route_ratio`, `route_confidence`, `log_stress` | blank when `provider_values_stored` is false |
+| `qc_included`, `qc_exclusion_reasons` | E00 QC, computed before restricted values are dropped |
+| `route_alignment`, `route_alignment_reason` | `confirmed`, `mismatch` or `unverified`, independent of QC |
+| `usable` | QC passed and alignment confirmed |
+
+`b5_preflight_attempts_<pass>.csv` has one row per request, with `retry_reason` naming the failure
+that caused a retry. `b5_preflight_b1_coverage.csv` has one row per pass and B1 segment;
+`segment_usable` needs one usable direction. `b5_preflight_osm_check.csv`: `discrepancies` is blank
+when direction, access, class and way membership are unchanged.
