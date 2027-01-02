@@ -57,7 +57,7 @@ ruff check src tests scripts && pytest -q
 
 **Filtration.** Roads activate in descending log-stress and ties enter together. H0/H1 are computed on the flag complex over GF(2). The common window is [0, ln 10]. At 0 the Google time equals the OSM reference; ln 10 lies above the largest accepted score (2.200). Bars alive at 0 are clipped there and flagged essential. The window excludes 154 accepted measurements with negative stress.
 
-**Corridor.** A 2.5 km square is centred on an always-accepted road, chosen to contain the most always-accepted roads. It holds 7; the runner-up holds 6. The side is the smallest of five scanned (1.0, 1.5, 2.0, 2.5, 3.0 km) with a unique best window. That scan used only coordinates and QC counts. The rule, boundary and 4,774 road IDs were committed in `327faaa`, before any Bandung H1 was computed.
+**Corridor.** A 2.5 km square is centred on an always-accepted road, chosen to contain the most always-accepted roads. It holds 7; the runner-up holds 6. The side is the smallest of five scanned (1.0, 1.5, 2.0, 2.5, 3.0 km) with a unique best window. The corridor is reproducible from geography and QC coverage alone. Its configuration and membership were committed before the Bandung PH results were committed. Git history establishes this commit order (`327faaa`, then `b2a58a5`). The timing of the first local run or exploratory inspection remains unverified.
 
 **Correction after the first run.** Recomputing imputed stress as `log(time / reference)` introduced differences near 1e-16 that split tied roads and created spurious bars. Scores now use the stored multiplier, with a regression test. The corridor, window and rules did not change.
 
@@ -80,7 +80,7 @@ A and B share the same boundary, but B adds roads as well as values. The differe
 - **Any cycle in B is at least half imputed**, because no two measured roads are adjacent.
 - In the directed-movement view a few bars are born at measured scores (8 of 3,911 in `mon_17`), but each still needs imputed neighbours.
 
-**The movement projection mostly counts junctions.** One isolated two-way four-leg intersection already gives five H1 bars, with no street block present. Its H1 should not be read as alternative routes without a different complex or turn model.
+**The movement projection admits junction-local cycles, including cycles that do not correspond to a physical street block.** One isolated two-way four-leg intersection already gives five H1 bars, with no street block present. Its H1 should not be read as alternative routes without a different complex or turn model.
 
 ## Where the support is, and what is missing
 
