@@ -1,0 +1,51 @@
+# Connected sampling design for Bandung (issue #10). Design and verification only: no new data.
+# QC bounds, seed and coefficient field come from base_config; window and projections from e06_config.
+experiment_id: sampling-design
+issue: 10
+base_config: config/default.yaml
+e06_config: config/e06_bandung.yaml
+
+inputs:
+  graphml: data/raw/bandung/bandung_itb_rect_with_dynamic.graphml.xml.gz
+  observed: data/processed/bandung_observed_v1.csv   # QC pass/fail counts only, never stress
+
+# A street is every directed road between two OSM nodes. One ineligible road drops the street.
+eligibility:
+  highway: [trunk, primary, secondary, tertiary, unclassified, residential]
+  access: [null, "yes", permissive]
+  min_length_m: 50.0        # E00 sampled no shorter road, so QC feasibility below this is unknown
+
+# A candidate is three internally disjoint routes between one entry and one exit node:
+# two chordless street circuits sharing one path.
+enumeration:
+  min_circuit_streets: 4    # a three-street block is filled as a triangle and has no H1
+  max_circuit_streets: 12
+  max_streets: 18
+
+gates:
+  min_block_area_ha: 1.0
+  min_compactness: 0.35     # 4*pi*area/perimeter^2; rejects slivers between carriageways
+  max_route_time_ratio: 4.0 # slowest/fastest route in OSM time; E06 median static detour is 4.0
+  through_highway: [trunk, primary, secondary, tertiary, unclassified]
+  min_through_share: 0.5    # share of route length on through roads
+  min_through_routes: 2     # routes that must reach that share; rejects closed housing estates
+  max_directed_roads: 30    # per collection pass, also applied to merged candidates
+
+verification:
+  synthetic_stress: 0.6931471805599453   # ln 2, inside the E06 window [0, ln 10]
+
+schedule:
+  timezone: Asia/Jakarta
+  utc_offset: "+07:00"
+  start_date: "2027-01-12"  # proposal, subject to PI approval and a passed preflight
+  weeks: 4
+  weekdays: [tue, wed, thu]
+  windows:                  # peak hours match E00; each peak is paired with an off-peak window
+    - {name: am_peak, start: "07:00", regime: peak, paired_with: late_morning}
+    - {name: late_morning, start: "10:00", regime: off_peak, paired_with: am_peak}
+    - {name: pm_peak, start: "17:00", regime: peak, paired_with: evening}
+    - {name: evening, start: "21:00", regime: off_peak, paired_with: pm_peak}
+  passes_per_window: 2
+  minutes_between_passes: 15
+  max_pass_duration_min: 5
+  preflight_passes: 2       # one peak and one off-peak pass before the campaign

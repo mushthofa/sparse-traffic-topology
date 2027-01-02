@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import gzip
 from collections import Counter
 from collections.abc import Sequence
@@ -27,16 +28,30 @@ STATE_KEY = [*EDGE_KEY, "timestamp_label"]
 VIEWS = ("observed", "observed_plus_imputed")
 
 
-def load_osm_graph(path: str | Path) -> nx.MultiDiGraph:
-    """Read the compressed OSMnx snapshot with integer node IDs and directed road keys."""
-    with gzip.open(path) as stream:
-        raw = nx.read_graphml(stream, force_multigraph=True)
+def load_osm_graph(
+    path: str | Path, *, road_tags: Sequence[str] = (), node_tags: Sequence[str] = ()
+) -> nx.MultiDiGraph:
+    """Read the compressed OSMnx snapshot with integer node IDs and directed road keys.
+
+    ``road_tags`` and ``node_tags`` copy further OSM attributes as raw strings (or None).
+    """
+    # Cyclic collection repeatedly scans the growing XML tree and dominates the parse time.
+    collecting = gc.isenabled()
+    gc.disable()
+    try:
+        with gzip.open(path) as stream:
+            raw = nx.read_graphml(stream, force_multigraph=True)
+    finally:
+        if collecting:
+            gc.enable()
     graph = nx.MultiDiGraph(crs=raw.graph.get("crs"))
     for node, data in raw.nodes(data=True):
-        graph.add_node(int(node), lon=float(data.get("x", "nan")), lat=float(data.get("y", "nan")))
+        graph.add_node(int(node), lon=float(data.get("x", "nan")), lat=float(data.get("y", "nan")),
+                       **{t: data.get(t) for t in node_tags})
     for u, v, key, data in raw.edges(keys=True, data=True):
         graph.add_edge(
-            int(u), int(v), int(key), time=float(data["travel_time"]), wkt=data.get("geometry")
+            int(u), int(v), int(key), time=float(data["travel_time"]), wkt=data.get("geometry"),
+            **{t: data.get(t) for t in road_tags},
         )
     return graph
 

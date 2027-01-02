@@ -70,7 +70,8 @@ def total_persistence(intervals: Sequence[Interval], dimension: int) -> float:
     return float(sum(i.birth - i.death for i in intervals if i.dimension == dimension))
 
 
-def _gf2_rank(rows: Sequence[int]) -> int:
+def gf2_rank(rows: Sequence[int]) -> int:
+    """Return the GF(2) rank of integer bitset rows."""
     pivots: dict[int, int] = {}
     for row in rows:
         while row:
@@ -99,7 +100,7 @@ def graph_betti(graph: nx.Graph) -> dict[str, int]:
         "components": components,
         "cycle_rank": cycle_rank,
         "triangles": len(triangles),
-        "betti1": cycle_rank - _gf2_rank(triangles),
+        "betti1": cycle_rank - gf2_rank(triangles),
     }
 
 

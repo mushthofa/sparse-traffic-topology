@@ -69,3 +69,37 @@ shortest OSM-reference path after deleting only that directed road. `extra_roads
 fewest further streets needed for a chordless loop of at least four streets.
 `streets_to_nearest_accepted_road` counts streets between the closest endpoints. Missing values
 mean that no such path exists, or that the road is a self-loop.
+
+## Connected sampling outputs
+
+Design files for issue #10. Topology uses equal synthetic stress; no file contains a new traffic
+measurement. `candidate` is the area letter plus a number. `(u, v, key)` is the directed OSM road.
+
+`results/tables/sampling_candidates.csv` has one row per shortlisted candidate and
+`sampling_screening.csv` one per enumerated candidate.
+
+| Column | Meaning |
+|---|---|
+| `merged` | union of overlapping candidates that passed |
+| `n_streets`, `n_directed_roads` | unordered node pairs, and directed roads on them |
+| `n_blocks`, `min_block_area_ha`, `min_block_compactness` | independent street blocks; smallest area and 4πA/P², from node-to-node chords |
+| `fastest_route_s`, `slowest_route_s`, `route_time_ratio` | OSM reference times over the three routes and both directions; ratio blank when a direction is missing |
+| `*_components`, `*_adjacencies`, `*_cycle_rank`, `*_triangles`, `*_betti1` | interaction graph with every road active; `betti1` after filling triangles, over GF(2) |
+| `*_junction_local` | H1 dimension spanned by cycles through one junction |
+| `*_physical` | rank of the H1 map into the shared-intersection complex: street circuits |
+| `*_connector` | remainder: loops out and back along the same streets |
+| `street_pairs_whose_loss_leaves_no_circuit` | of `street_pairs`, those whose joint loss breaks every circuit |
+| `p_any_circuit_shared_intersection` | chance that every street of some circuit has a usable direction |
+| `p_any_complete_directed_strand` | chance that some circuit is complete in one direction; both assume independent road passes at the E00 rate |
+| `gate_*`, `failed_gates` | screening result per rule |
+| `decision` | `recommended`, `fallback` or `not_selected` |
+
+`sampling_road_list.csv`: `route_role` gives the route number and direction (`outbound` is entry to
+exit). `blocks` names the street blocks. `measurement_priority` is 1 for the selected circuit.
+`sampling_turns.csv`: `angle_deg` is positive to the left; `legal_status` is always
+`inferred_from_osm_direction`. `sampling_schedule.csv`: one row per proposed pass.
+
+`results/metrics/sampling_missing_links.csv`: `circuit_only` keeps one directed loop of the selected
+circuit and `full_list` keeps every road. `forward_strand_intact` and `reverse_strand_intact` test the
+selected circuit in each direction. `other_physical_support` counts other complete circuits.
+`sampling_synthetic_intervals.csv`: clipped bars with `multiplicity`.

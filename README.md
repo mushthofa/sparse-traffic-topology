@@ -105,3 +105,13 @@ python scripts/audit_e06_bandung.py
 The pilot audits whether accepted Bandung measurements support H1 analysis. They do not: no two
 sampled roads share an intersection, so measured H1 is zero in all 21 states. See the
 [pilot report](docs/experiments/e06_pilot_report.md) for the paired imputation comparison and options.
+
+## Bandung connected sampling design
+
+```bash
+python scripts/design_bandung_sampling.py
+```
+
+Selects connected road lists for future measurement and checks, with equal synthetic stress, that
+they could support H1. It collects no data. See the
+[sampling design](docs/experiments/bandung_sampling_design.md) for the recommended corridor.
