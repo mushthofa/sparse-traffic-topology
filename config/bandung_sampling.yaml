@@ -31,6 +31,12 @@ gates:
   min_through_routes: 2     # routes that must reach that share; rejects closed housing estates
   max_directed_roads: 30    # per collection pass, also applied to merged candidates
 
+# Street-circuit rank is the H1 rank in the shared-intersection complex after triangle filling.
+# It must be positive on the exact road list. Directed movement is reported, never required.
+topology_gate:
+  qualifying_projection: shared_intersection
+  min_street_circuit_rank: 1
+
 verification:
   synthetic_stress: 0.6931471805599453   # ln 2, inside the E06 window [0, ln 10]
 

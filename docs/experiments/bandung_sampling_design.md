@@ -6,6 +6,8 @@ Issue [#10](https://github.com/mushthofa/sparse-traffic-topology/issues/10) · f
 
 **Measure corridor B5: 24 directed roads on 12 streets around Jalan Ambon, Halmahera, Banda, L.L. RE. Martadinata, Ternate, Saparua and Aceh.** They enclose three adjoining street blocks. If all 24 roads are equally congested, the list gives β₁ = 3 in the shared-intersection projection, one class per block.
 
+B5 is also the PI's preferred candidate. Acquisition approval is still pending.
+
 **Fallback: corridor A1**, 18 directed roads on 9 streets around Jalan Ciumbuleuit, Gunung Agung, Gunung Kareumbi and Rancabentang (two blocks, β₁ = 2).
 
 **Measure the five streets of block B1 together, in both directions.** These are Halmahera, Martadinata (east), Banda (north) and two segments of Ambon. If one street has no usable value in either direction, B1 cannot be observed in that window.
@@ -55,9 +57,22 @@ Selection used OSM geometry and tags. From E00 it used only whether a road passe
 | Compact block shape | 23 | removes slivers between carriageways |
 | At most 30 directed roads | 13 | keeps one pass short |
 | No crossing without a shared node | 0 | would mark a flyover or underpass |
+| At least one street circuit in the shared-intersection complex | 0 | the exact road list must support H₁ after triangles are filled |
 
-4. **Merge.** Four of the five overlap around Jalan Ambon. Their union was added as B5.
+4. **Merge.** Four of the five overlap around Jalan Ambon. Their union passed the same gates and was added as B5. The shortlist therefore has six entries in two areas.
 5. **Choice.** Highest chance that at least one full circuit passes QC, then fewer roads. The fallback is the best candidate in another area.
+
+**Topology gate.** Only the shared-intersection projection decides eligibility. Directed movement is reported as a diagnostic. An earlier version also required a movement street circuit, but only after shortlisting:
+
+| Candidates | Movement also required | Shared intersection only |
+|---|---|---|
+| Enumerated | 277 | 277 |
+| Admitted by the topology rule alone | 266 | 277 |
+| Passing every gate, before grouping | 5 | 5 |
+| Shortlist after grouping and merging | 6 (A1, B1–B5) | 6 (A1, B1–B5) |
+| Recommended / fallback | B5 / A1 | B5 / A1 |
+
+The 11 extra candidates all contain one-way streets and fail the two-way and route-ratio gates. The change cannot affect a fully two-way list: each of its circuits is complete in both directions, so both projections have the same street-circuit rank.
 
 **The through-road gate drives this result.** It is the only failed gate for 68 candidates, whose routes run mainly on residential-class streets. The thresholds are design judgements made after exploring the snapshot, and were not preregistered.
 
@@ -80,7 +95,9 @@ The chances assume each road passes QC independently with probability 0.8, the E
 ### Routes
 
 - **B5:** entry at Ambon/Halmahera (`1857128511`), exit at Martadinata/Halmahera (`2520649156`). Route 1 goes west by Ambon, Ternate and Martadinata. Route 2 is Halmahera. Route 3 goes east by Ambon, Banda and Martadinata. Saparua, Aceh and southern Banda add block B3.
-- **A1:** entry at Kareumbi/Rancabentang (`479720019`), exit at Gunung Agung/Rancabentang (`479720022`). Route 1 goes west by Kareumbi, Ciumbuleuit and Gunung Agung. Route 2 is the middle segment of Rancabentang. Route 3 goes east by Kareumbi, Rancabentang and Gunung Agung.
+- **A1:** entry at Kareumbi/Rancabentang (`479720019`), exit at Gunung Agung/Rancabentang (`479720022`). Route 1 goes west by Kareumbi, Ciumbuleuit and Gunung Agung. Route 2 is the four-segment eastern alternative by Kareumbi, Rancabentang and Gunung Agung, through `479720017`, `479720015` and `5867480754`. Route 3 is the direct Rancabentang segment `(479720019, 479720022, 0)`.
+
+Route numbers match `route_role` in the road list and `routes` in the topology file. Use those fields when collecting.
 
 ## Road and turn conventions
 
@@ -118,7 +135,7 @@ Its β₁ of 13 for B5 does not mean 13 street blocks. The split below is exact 
 | Out-and-back | 6 | 3 | loops that leave a junction and return along the same streets |
 | Street circuits | 3 | 2 | classes that survive in the shared-intersection complex |
 
-**Shared intersection is the qualifying projection**, because all of its H₁ here comes from street blocks. Report the movement result with this split. The movement graph is contained in the shared one, so a class counts as a street circuit when it stays nonzero there.
+**Shared intersection is the qualifying projection**, because all of its H₁ here comes from street blocks. The movement result is a diagnostic and should be reported with this split. The movement graph is contained in the shared one, so a class counts as a street circuit when it stays nonzero there.
 
 ## Missing links
 
@@ -135,7 +152,7 @@ Its β₁ of 13 for B5 does not mean 13 street blocks. The split below is exact 
 
 ## Proposed measurement
 
-**Preflight first.** In E00, 79 of 100 roads passed QC in all 21 states, 20 never passed and one passed twice. Failure is a property of the road, so repeats will rarely rescue one. Send two passes (48 requests), one peak and one off-peak. Proceed if B1 has at least one complete directed loop. Otherwise use another complete B5 circuit, then A1.
+**Preflight first.** In E00, 79 of 100 roads passed QC in all 21 states, 20 never passed and one passed twice. Failure is a property of the road, so repeats will rarely rescue one. Send two passes (48 requests), one peak and one off-peak. Proceed if every B1 street has at least one usable direction, which is what the qualifying projection needs. Otherwise use another complete B5 circuit, then A1. Record whether a full one-direction loop is also available, as a diagnostic.
 
 | Item | Proposal |
 |---|---|
@@ -164,6 +181,5 @@ Its β₁ of 13 for B5 does not mean 13 street blocks. The split below is exact 
 
 ## Decisions for the PI
 
-1. Approve B5, or choose A1?
+1. Approve B5, the preferred candidate, for acquisition?
 2. Approve the dates, windows and two passes, subject to the preflight?
-3. Accept shared intersection as the qualifying projection, with movement reported as a split?

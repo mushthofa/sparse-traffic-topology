@@ -225,6 +225,37 @@ def decompose_h1(roads: Sequence[Road], projection: str) -> dict[str, int]:
     }
 
 
+def passes_topology_gate(
+    h1: Mapping[str, Mapping[str, int]],
+    *,
+    qualifying_projection: str,
+    min_street_circuit_rank: int,
+) -> bool:
+    """Require street-circuit rank in the qualifying projection only.
+
+    ``h1`` maps projection names to :func:`decompose_h1` results. Other projections are
+    diagnostics and never affect eligibility.
+    """
+    return h1[qualifying_projection]["physical"] >= min_street_circuit_rank
+
+
+def select_corridors(
+    shortlist: Sequence[Mapping[str, object]],
+) -> tuple[Mapping[str, object] | None, Mapping[str, object] | None]:
+    """Return the recommended corridor and a fallback from another area.
+
+    Only items whose every gate in ``checks`` passed are considered. Preference: highest chance
+    of one full circuit in the qualifying projection, then fewer roads, then ID.
+    """
+    ranked = sorted(
+        (x for x in shortlist if all(x["checks"].values())),
+        key=lambda x: (-x["p_shared"], len(x["roads"]), x["id"]),
+    )
+    recommended = next(iter(ranked), None)
+    fallback = next((x for x in ranked if x["area"] != recommended["area"]), None)
+    return recommended, fallback
+
+
 def circuit_survives(strand: Sequence[Road], roads: Sequence[Road], projection: str) -> bool:
     """Test whether a closed chain of roads is a nonzero street-circuit class.
 

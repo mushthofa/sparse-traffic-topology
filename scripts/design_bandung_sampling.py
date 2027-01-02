@@ -30,8 +30,10 @@ from traffic_thi.sampling import (
     directed_strand,
     eligible_streets,
     parse_line,
+    passes_topology_gate,
     polygon_area_perimeter,
     probability_any_complete,
+    select_corridors,
     street_circuits,
     three_route_candidates,
     turn_angle,
@@ -110,6 +112,7 @@ def assess(design: Design, candidate: dict) -> dict:
     times = [design.route_time(list(p)[::d]) for p in candidate["routes"] for d in (1, -1)]
     slowest, fastest = max(times), min(times)
     shares = [design.through_share(p) for p in candidate["routes"]]
+    h1 = {p: decompose_h1(roads, p) for p in PROJECTIONS}
     checks = {
         "gate_two_way": all(len(design.streets.edges[tuple(s)]["roads"]) == 2
                             for s in candidate["streets"]),
@@ -121,10 +124,12 @@ def assess(design: Design, candidate: dict) -> dict:
         >= gates["min_through_routes"],
         "gate_no_unconnected_crossing": not any(design.crossings[r] for r in roads),
         "gate_effort": len(roads) <= gates["max_directed_roads"],
+        "gate_street_circuit": passes_topology_gate(h1, **design.config["topology_gate"]),
     }
     return candidate | {
         "roads": roads, "circuits": circuits, "blocks": blocks, "checks": checks,
         "passed": all(checks.values()),
+        "street_circuit_rank": {f"{p}_physical": h1[p]["physical"] for p in PROJECTIONS},
         "summary": {
             "entry_node": candidate["entry"], "exit_node": candidate["exit"],
             "n_streets": len(candidate["streets"]), "n_directed_roads": len(roads),
@@ -138,6 +143,24 @@ def assess(design: Design, candidate: dict) -> dict:
             "routes_mostly_through": sum(x >= gates["min_through_share"] for x in shares),
             "n_bridge_roads": sum(design.graph.edges[r]["bridge"] is not None for r in roads),
         },
+    }
+
+
+def gate_summary(assessed: list[dict]) -> dict[str, int]:
+    """Count candidates under the qualifying rule and the earlier both-projections rule."""
+    def others(c: dict) -> bool:
+        return all(ok for k, ok in c["checks"].items() if k != "gate_street_circuit")
+
+    def both(c: dict) -> bool:
+        return all(rank > 0 for rank in c["street_circuit_rank"].values())
+
+    return {
+        "admitted": sum(c["checks"]["gate_street_circuit"] for c in assessed),
+        "admitted_if_movement_also_required": sum(both(c) for c in assessed),
+        "passing_every_other_gate": sum(others(c) for c in assessed),
+        "passing_all_gates": sum(c["passed"] for c in assessed),
+        "passing_all_gates_if_movement_also_required": sum(
+            c["passed"] and both(c) for c in assessed),
     }
 
 
@@ -386,14 +409,7 @@ def main() -> None:
             "p_any_complete_directed_strand": item["p_strand"],
             "previously_sampled_roads": len(set(item["roads"]) & sampled),
         })
-    qualified = [x for x in shortlist if all(x["h1"][p]["physical"] > 0 for p in PROJECTIONS)]
-
-    def preference(item: dict) -> tuple:
-        return -item["p_shared"], len(item["roads"]), item["id"]
-
-    recommended = min(qualified, key=preference, default=None)
-    fallback = min((x for x in qualified if recommended and x["area"] != recommended["area"]),
-                   key=preference, default=None)
+    recommended, fallback = select_corridors(shortlist)
     decision = {x["id"]: n for x, n in ((recommended, "recommended"), (fallback, "fallback")) if x}
     for row in comparison:
         row["decision"] = decision.get(row["candidate"], "not_selected")
@@ -404,7 +420,7 @@ def main() -> None:
     write_csv(tables / "sampling_screening.csv", [
         {"candidate": ids.get(c["streets"], ""),
          "streets": "; ".join(sorted({street_name(graph, s) for s in c["streets"]})),
-         **c["summary"], **c["checks"], "passed": c["passed"],
+         **c["summary"], **c["street_circuit_rank"], **c["checks"], "passed": c["passed"],
          "failed_gates": ";".join(k.removeprefix("gate_") for k, ok in c["checks"].items()
                                   if not ok)}
         for c in assessed
@@ -433,6 +449,10 @@ def main() -> None:
             "streets_dropped_by_first_reason": design.dropped,
             "candidates": len(assessed),
             "candidates_passed": sum(c["passed"] for c in assessed),
+            "topology_gate": gate_summary(assessed),
+            "areas_after_grouping": len(groups),
+            "merged_candidates_added": sum(x.get("merged", False) for x in shortlist),
+            "shortlist": [x["id"] for x in shortlist],
             "gate_failures_overlapping": {
                 g: sum(not c["checks"][g] for c in assessed) for g in assessed[0]["checks"]},
         },

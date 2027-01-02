@@ -15,7 +15,9 @@ from traffic_thi.sampling import (
     decompose_h1,
     directed_strand,
     eligible_streets,
+    passes_topology_gate,
     probability_any_complete,
+    select_corridors,
     street_circuits,
     three_route_candidates,
     turn_angle,
@@ -84,6 +86,52 @@ def test_opposing_one_way_roads_keep_shared_but_lose_movement_support():
     assert split(opposed, "shared_intersection")[3] == 1
     assert split(opposed, "directed_movement")[3] == 0
     assert directed_strand(opposed, [1, 2, 3, 4]) is None
+
+
+def _item(name, area, roads, *, p_shared=0.9, **checks):
+    h1 = {p: decompose_h1(roads, p) for p in ("shared_intersection", "directed_movement")}
+    gate = passes_topology_gate(h1, qualifying_projection="shared_intersection",
+                                min_street_circuit_rank=1)
+    return {"id": name, "area": area, "roads": roads, "h1": h1, "p_shared": p_shared,
+            "checks": {"gate_other": True, "gate_street_circuit": gate} | checks}
+
+
+def test_zero_movement_rank_does_not_block_an_otherwise_eligible_candidate():
+    # Every road runs from nodes 1, 3, 5 to nodes 2, 4, 6, so no movement joins two roads.
+    opposed = [(u, v, 0) if u % 2 else (v, u, 0) for u, v in LADDER]
+    item = _item("X1", "X", opposed)
+    assert item["h1"]["shared_intersection"]["physical"] == 2
+    assert item["h1"]["directed_movement"]["physical"] == 0
+    assert item["checks"]["gate_street_circuit"]
+    assert select_corridors([item]) == (item, None)
+
+
+def test_topology_gate_and_other_gates_still_reject():
+    triangle = _item("T1", "T", [(1, 2, 0), (2, 3, 0), (3, 1, 0)], p_shared=1.0)
+    assert not triangle["checks"]["gate_street_circuit"]
+    failed = _item("F1", "F", SQUARE, p_shared=1.0, gate_other=False)
+    best = _item("G2", "G", two_way(LADDER), p_shared=0.95)
+    same_area = _item("G1", "G", SQUARE, p_shared=0.94)
+    other_area = _item("H1", "H", SQUARE, p_shared=0.5)
+    assert select_corridors([triangle, failed, other_area, same_area, best]) == (best, other_area)
+    assert select_corridors([triangle, failed]) == (None, None)
+
+
+def test_two_way_lists_have_equal_street_circuit_rank_in_both_projections():
+    for streets in (LADDER, [(1, 2), (2, 3), (3, 4), (4, 1)]):
+        roads = two_way(streets)
+        assert split(roads, "shared_intersection")[3] == split(roads, "directed_movement")[3] > 0
+
+
+def test_committed_routes_match_road_roles():
+    listed = pd.read_csv(ROOT / "results/tables/sampling_road_list.csv")
+    a1 = listed[listed["candidate"].eq("A1")]
+    outbound = {n: {tuple(r) for r in a1.loc[a1["route_role"].eq(f"route_{n}_outbound"),
+                                             ["u", "v", "key"]].to_numpy().tolist()}
+                for n in (2, 3)}
+    assert outbound[3] == {(479720019, 479720022, 0)}
+    assert outbound[2] == {(479720019, 479720017, 0), (479720017, 479720015, 0),
+                           (479720015, 5867480754, 0), (5867480754, 479720022, 0)}
 
 
 def test_circuit_survives_needs_every_road_of_the_strand():

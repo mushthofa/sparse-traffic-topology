@@ -1300,6 +1300,10 @@
         }
       ]
     },
+    "topology_gate": {
+      "min_street_circuit_rank": 1,
+      "qualifying_projection": "shared_intersection"
+    },
     "verification": {
       "synthetic_stress": 0.6931471805599453
     }
@@ -1364,6 +1368,7 @@
   "issue": 10,
   "recommended": "B5",
   "screening": {
+    "areas_after_grouping": 2,
     "candidates": 277,
     "candidates_passed": 5,
     "eligible_streets": 11966,
@@ -1373,9 +1378,19 @@
       "gate_effort": 13,
       "gate_no_unconnected_crossing": 0,
       "gate_route_ratio": 164,
+      "gate_street_circuit": 0,
       "gate_through_routes": 219,
       "gate_two_way": 77
     },
+    "merged_candidates_added": 1,
+    "shortlist": [
+      "A1",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
     "streets_dropped_by_first_reason": {
       "access_restricted": 550,
       "highway_class": 4883,
@@ -1383,6 +1398,13 @@
       "roundabout": 261,
       "self_loop": 33,
       "too_short": 13254
+    },
+    "topology_gate": {
+      "admitted": 277,
+      "admitted_if_movement_also_required": 266,
+      "passing_all_gates": 5,
+      "passing_all_gates_if_movement_also_required": 5,
+      "passing_every_other_gate": 5
     }
   },
   "seed": 42,
