@@ -97,3 +97,76 @@ def save_support_map(
     if target.suffix == ".svg":
         lines = target.read_text(encoding="utf-8").splitlines()
         target.write_text("\n".join(x.rstrip() for x in lines) + "\n", encoding="utf-8")
+
+
+NAVY, GOLD, SLATE = "#263C92", "#FDD801", "#8C98C4"
+
+
+def save_corridor_map(
+    path: str | Path, *, context: Sequence[np.ndarray], panels: Sequence[dict[str, object]]
+) -> None:
+    """Map proposed roads, the traced circuit, street names and OSM node IDs in WGS84 degrees."""
+    plt.rcParams["svg.hashsalt"] = "traffic-thi-sampling-corridors"
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 8.2), squeeze=False)
+    halo = {"facecolor": "white", "edgecolor": "none", "pad": 0.8, "alpha": 0.85}
+    for ax, panel in zip(axes[0], panels, strict=True):
+        points = np.concatenate(panel["roads"])
+        low, high = points.min(axis=0), points.max(axis=0)
+        pad = 0.16 * (high - low).max()
+        low, high = low - pad, high + pad
+        near = [x for x in context if (x.max(axis=0) >= low).all() and (x.min(axis=0) <= high).all()]
+        if near:
+            ax.add_patch(_compound(near, edgecolor=CONTEXT, linewidth=1.0))
+        ax.add_patch(_compound(panel["primary"], edgecolor=GOLD, linewidth=9, zorder=2))
+        ax.add_patch(_compound(panel["roads"], edgecolor=NAVY, linewidth=2.4, zorder=3))
+        for line in panel["primary"]:
+            middle = len(line) // 2
+            ax.annotate("", xy=(line[middle - 1] + line[middle]) / 2 + (line[middle]
+                        - line[middle - 1]) * 0.08, xytext=(line[middle - 1] + line[middle]) / 2,
+                        arrowprops={"arrowstyle": "-|>", "color": NAVY, "mutation_scale": 17},
+                        zorder=4)
+        for name, line in panel["labels"].items():
+            walked = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+            here = [np.interp(walked[-1] / 2, walked, line[:, i]) for i in (0, 1)]
+            step = line[-1] - line[0]
+            angle = (np.degrees(np.arctan2(step[1], step[0])) + 90) % 180 - 90
+            ax.text(*here, name, rotation=angle, rotation_mode="anchor", ha="center", va="bottom",
+                    fontsize=8, color=INK, bbox=halo, zorder=5)
+        names = {n: k for k, n in panel["gateways"].items()}
+        for node, (lon, lat) in panel["nodes"].items():
+            gate = node in names
+            ax.plot(lon, lat, "s" if gate else "o", ms=10 if gate else 5, color=NAVY,
+                    mfc=GOLD if gate else "white", zorder=6)
+            ax.annotate(f"{names[node]} {node}" if gate else str(node), (lon, lat), xytext=(6, -11),
+                        textcoords="offset points", fontsize=6.8, color="#444444", zorder=7,
+                        bbox=halo)
+        for name, (lon, lat) in panel["blocks"].items():
+            ax.text(lon, lat, name, fontsize=15, color=SLATE, ha="center", va="center", zorder=1)
+        width = 100 / (111_195 * np.cos(np.radians(low[1])))
+        corner = low + 0.05 * (high - low)
+        ax.plot([corner[0], corner[0] + width], [corner[1]] * 2, color=INK, linewidth=2.5)
+        ax.annotate("100 m", corner, xytext=(0, 4), textcoords="offset points", fontsize=8)
+        ax.set(xlim=(low[0], high[0]), ylim=(low[1], high[1]), xlabel="Longitude (°E, WGS84)",
+               ylabel="Latitude (°, WGS84)")
+        ax.set_aspect(1 / np.cos(np.radians(low[1])))
+        ax.set_title(panel["title"], fontsize=11, loc="left")
+        ax.ticklabel_format(useOffset=False)
+        ax.locator_params(nbins=4)
+        ax.tick_params(labelsize=8, colors="#666666")
+        ax.spines[["top", "right"]].set_visible(False)
+    handles = [
+        Line2D([], [], color=NAVY, linewidth=2.4, label="Proposed street (both directions)"),
+        Line2D([], [], color=GOLD, linewidth=8, label="Traced circuit (arrows: forward strand)"),
+        Line2D([], [], color=NAVY, marker="s", mfc=GOLD, ms=9, linewidth=0, label="Entry / exit"),
+        Line2D([], [], color=CONTEXT, linewidth=1.5, label="Other OSM roads, not proposed"),
+    ]
+    fig.suptitle("Proposed connected sampling corridors, Bandung (design only, no measurements)",
+                 x=0.02, ha="left", fontsize=12)
+    fig.legend(handles=handles, loc="lower center", ncols=4, frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.98))
+    fig.savefig(path, metadata={"Date": None})
+    plt.close(fig)
+    target = Path(path)
+    if target.suffix == ".svg":
+        lines = target.read_text(encoding="utf-8").splitlines()
+        target.write_text("\n".join(x.rstrip() for x in lines) + "\n", encoding="utf-8")

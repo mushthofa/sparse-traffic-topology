@@ -1,0 +1,331 @@
+candidate,road_list,removed_unit,removed_roads,removed_from_selected_circuit,projection,n_roads_left,components,adjacencies,cycle_rank,triangles,betti1,junction_local,connector,physical,all_circuit_streets_observed,forward_strand_intact,reverse_strand_intact,other_physical_support
+A1,circuit_only,none,,False,shared_intersection,5,1,5,1,0,1,0,0,1,True,True,False,0
+A1,circuit_only,none,,False,directed_movement,5,1,5,1,0,1,0,0,1,True,True,False,0
+A1,circuit_only,road,29489509-479720019-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,29489509-479720019-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720019-479720022-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720019-479720022-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720022-479720021-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720022-479720021-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720021-479733018-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479720021-479733018-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479733018-29489509-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,circuit_only,road,479733018-29489509-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+A1,full_list,none,,False,shared_intersection,18,1,57,40,64,2,0,0,2,True,True,True,2
+A1,full_list,none,,False,directed_movement,18,1,24,7,0,7,2,3,2,True,True,True,2
+A1,full_list,road,29489509-479720019-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+A1,full_list,road,29489509-479720019-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+A1,full_list,road,29489509-479733018-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,True,False,2
+A1,full_list,road,29489509-479733018-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,True,False,2
+A1,full_list,road,479720019-29489509-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+A1,full_list,road,479720019-29489509-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+A1,full_list,road,479720019-479720022-0,True,shared_intersection,17,1,48,32,44,2,0,0,2,True,False,True,2
+A1,full_list,road,479720019-479720022-0,True,directed_movement,17,1,20,4,0,4,0,2,2,True,False,True,2
+A1,full_list,road,479720021-479720022-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+A1,full_list,road,479720021-479720022-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+A1,full_list,road,479720021-479733018-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,False,True,2
+A1,full_list,road,479720021-479733018-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,False,True,2
+A1,full_list,road,479720022-479720019-0,True,shared_intersection,17,1,48,32,44,2,0,0,2,True,True,False,2
+A1,full_list,road,479720022-479720019-0,True,directed_movement,17,1,20,4,0,4,0,2,2,True,True,False,2
+A1,full_list,road,479720022-479720021-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+A1,full_list,road,479720022-479720021-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+A1,full_list,road,479733018-29489509-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,False,True,2
+A1,full_list,road,479733018-29489509-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,False,True,2
+A1,full_list,road,479733018-479720021-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,True,False,2
+A1,full_list,road,479733018-479720021-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,True,False,2
+A1,full_list,street,29489509-479720019-0 479720019-29489509-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+A1,full_list,street,29489509-479720019-0 479720019-29489509-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+A1,full_list,street,29489509-479733018-0 479733018-29489509-0,True,shared_intersection,16,1,48,33,56,1,0,0,1,False,False,False,1
+A1,full_list,street,29489509-479733018-0 479733018-29489509-0,True,directed_movement,16,1,20,5,0,5,2,2,1,False,False,False,1
+A1,full_list,street,479720015-479720017-0 479720017-479720015-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+A1,full_list,street,479720015-479720017-0 479720017-479720015-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+A1,full_list,street,479720015-5867480754-0 5867480754-479720015-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+A1,full_list,street,479720015-5867480754-0 5867480754-479720015-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+A1,full_list,street,479720017-479720019-0 479720019-479720017-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+A1,full_list,street,479720017-479720019-0 479720019-479720017-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+A1,full_list,street,479720019-479720022-0 479720022-479720019-0,True,shared_intersection,16,1,40,25,32,1,0,0,1,False,False,False,1
+A1,full_list,street,479720019-479720022-0 479720022-479720019-0,True,directed_movement,16,2,16,2,0,2,0,1,1,False,False,False,1
+A1,full_list,street,479720021-479720022-0 479720022-479720021-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+A1,full_list,street,479720021-479720022-0 479720022-479720021-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+A1,full_list,street,479720021-479733018-0 479733018-479720021-0,True,shared_intersection,16,1,48,33,56,1,0,0,1,False,False,False,1
+A1,full_list,street,479720021-479733018-0 479733018-479720021-0,True,directed_movement,16,1,20,5,0,5,2,2,1,False,False,False,1
+A1,full_list,street,479720022-5867480754-0 5867480754-479720022-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+A1,full_list,street,479720022-5867480754-0 5867480754-479720022-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+B1,circuit_only,none,,False,shared_intersection,5,1,5,1,0,1,0,0,1,True,True,False,0
+B1,circuit_only,none,,False,directed_movement,5,1,5,1,0,1,0,0,1,True,True,False,0
+B1,circuit_only,road,1849525862-5852587375-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,1849525862-5852587375-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,5852587375-1857128511-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,5852587375-1857128511-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,1857128511-2520649156-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,1857128511-2520649156-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,2520649156-11727886518-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,2520649156-11727886518-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,11727886518-1849525862-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,circuit_only,road,11727886518-1849525862-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B1,full_list,none,,False,shared_intersection,18,1,57,40,64,2,0,0,2,True,True,True,2
+B1,full_list,none,,False,directed_movement,18,1,24,7,0,7,2,3,2,True,True,True,2
+B1,full_list,road,1849525862-5852587375-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B1,full_list,road,1849525862-5852587375-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B1,full_list,road,1849525862-11727886518-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B1,full_list,road,1849525862-11727886518-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B1,full_list,road,1857128511-2520649156-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B1,full_list,road,1857128511-2520649156-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B1,full_list,road,1857128511-5852587375-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B1,full_list,road,1857128511-5852587375-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B1,full_list,road,2520649156-1857128511-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B1,full_list,road,2520649156-1857128511-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B1,full_list,road,2520649156-11727886518-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,False,True,2
+B1,full_list,road,2520649156-11727886518-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,False,True,2
+B1,full_list,road,5852587375-1849525862-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B1,full_list,road,5852587375-1849525862-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B1,full_list,road,5852587375-1857128511-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B1,full_list,road,5852587375-1857128511-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B1,full_list,road,11727886518-1849525862-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B1,full_list,road,11727886518-1849525862-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B1,full_list,road,11727886518-2520649156-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,True,False,2
+B1,full_list,road,11727886518-2520649156-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,True,False,2
+B1,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+B1,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+B1,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B1,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B1,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B1,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B1,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+B1,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+B1,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B1,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B1,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B1,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B1,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+B1,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+B1,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+B1,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+B1,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,shared_intersection,16,1,48,33,56,1,0,0,1,False,False,False,1
+B1,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,directed_movement,16,1,20,5,0,5,2,2,1,False,False,False,1
+B2,circuit_only,none,,False,shared_intersection,5,1,5,1,0,1,0,0,1,True,True,False,0
+B2,circuit_only,none,,False,directed_movement,5,1,5,1,0,1,0,0,1,True,True,False,0
+B2,circuit_only,road,1849525862-5852587375-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,1849525862-5852587375-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,5852587375-1857128511-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,5852587375-1857128511-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,1857128511-2520649156-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,1857128511-2520649156-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,2520649156-11727886518-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,2520649156-11727886518-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,11727886518-1849525862-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,circuit_only,road,11727886518-1849525862-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B2,full_list,none,,False,shared_intersection,18,1,57,40,64,2,0,0,2,True,True,True,2
+B2,full_list,none,,False,directed_movement,18,1,24,7,0,7,2,3,2,True,True,True,2
+B2,full_list,road,1849525862-5852587375-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,False,True,2
+B2,full_list,road,1849525862-5852587375-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,False,True,2
+B2,full_list,road,1849525862-11727886518-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,True,False,2
+B2,full_list,road,1849525862-11727886518-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,True,False,2
+B2,full_list,road,1857128511-2520649156-0,True,shared_intersection,17,1,48,32,44,2,0,0,2,True,False,True,2
+B2,full_list,road,1857128511-2520649156-0,True,directed_movement,17,1,20,4,0,4,0,2,2,True,False,True,2
+B2,full_list,road,1857128511-5852587375-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B2,full_list,road,1857128511-5852587375-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B2,full_list,road,2520649156-1857128511-0,True,shared_intersection,17,1,48,32,44,2,0,0,2,True,True,False,2
+B2,full_list,road,2520649156-1857128511-0,True,directed_movement,17,1,20,4,0,4,0,2,2,True,True,False,2
+B2,full_list,road,2520649156-11727886518-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B2,full_list,road,2520649156-11727886518-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B2,full_list,road,5852587375-1849525862-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,True,False,2
+B2,full_list,road,5852587375-1849525862-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,True,False,2
+B2,full_list,road,5852587375-1857128511-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,False,True,2
+B2,full_list,road,5852587375-1857128511-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,False,True,2
+B2,full_list,road,11727886518-1849525862-0,True,shared_intersection,17,1,52,36,58,2,0,0,2,True,False,True,2
+B2,full_list,road,11727886518-1849525862-0,True,directed_movement,17,1,22,6,0,6,2,2,2,True,False,True,2
+B2,full_list,road,11727886518-2520649156-0,True,shared_intersection,17,1,50,34,51,2,0,0,2,True,True,False,2
+B2,full_list,road,11727886518-2520649156-0,True,directed_movement,17,1,21,5,0,5,1,2,2,True,True,False,2
+B2,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,shared_intersection,16,1,48,33,56,1,0,0,1,False,False,False,1
+B2,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,directed_movement,16,1,20,5,0,5,2,2,1,False,False,False,1
+B2,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,shared_intersection,16,1,48,33,56,1,0,0,1,False,False,False,1
+B2,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,directed_movement,16,1,20,5,0,5,2,2,1,False,False,False,1
+B2,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+B2,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+B2,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,shared_intersection,16,1,48,33,56,1,0,0,1,True,True,True,0
+B2,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,directed_movement,16,1,20,5,0,5,2,2,1,True,True,True,0
+B2,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+B2,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+B2,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,shared_intersection,16,1,40,25,32,1,0,0,1,False,False,False,1
+B2,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,directed_movement,16,2,16,2,0,2,0,1,1,False,False,False,1
+B2,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B2,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B2,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,shared_intersection,16,1,44,29,44,1,0,0,1,True,True,True,0
+B2,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,directed_movement,16,1,18,3,0,3,1,1,1,True,True,True,0
+B2,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,shared_intersection,16,1,44,29,44,1,0,0,1,False,False,False,1
+B2,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,directed_movement,16,1,18,3,0,3,1,1,1,False,False,False,1
+B3,circuit_only,none,,False,shared_intersection,5,1,5,1,0,1,0,0,1,True,True,False,0
+B3,circuit_only,none,,False,directed_movement,5,1,5,1,0,1,0,0,1,True,True,False,0
+B3,circuit_only,road,1857128462-1948680830-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,1857128462-1948680830-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,1948680830-1857128511-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,1948680830-1857128511-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,1857128511-2520649156-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,1857128511-2520649156-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,2520649156-2520649160-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,2520649156-2520649160-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,2520649160-1857128462-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,circuit_only,road,2520649160-1857128462-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B3,full_list,none,,False,shared_intersection,20,1,62,43,68,2,0,0,2,True,True,True,2
+B3,full_list,none,,False,directed_movement,20,1,26,7,0,7,2,3,2,True,True,True,2
+B3,full_list,road,1857128462-1948680830-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,False,True,2
+B3,full_list,road,1857128462-1948680830-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,False,True,2
+B3,full_list,road,1857128462-2520649160-0,True,shared_intersection,19,1,57,39,62,2,0,0,2,True,True,False,2
+B3,full_list,road,1857128462-2520649160-0,True,directed_movement,19,1,24,6,0,6,2,2,2,True,True,False,2
+B3,full_list,road,1857128511-1948680830-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,True,False,2
+B3,full_list,road,1857128511-1948680830-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,True,False,2
+B3,full_list,road,1857128511-2520649156-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,False,True,2
+B3,full_list,road,1857128511-2520649156-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,False,True,2
+B3,full_list,road,1948680830-1857128462-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,True,False,2
+B3,full_list,road,1948680830-1857128462-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,True,False,2
+B3,full_list,road,1948680830-1857128511-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,False,True,2
+B3,full_list,road,1948680830-1857128511-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,False,True,2
+B3,full_list,road,2520649156-1857128511-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,True,False,2
+B3,full_list,road,2520649156-1857128511-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,True,False,2
+B3,full_list,road,2520649156-2520649160-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,False,True,2
+B3,full_list,road,2520649156-2520649160-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,False,True,2
+B3,full_list,road,2520649160-1857128462-0,True,shared_intersection,19,1,57,39,62,2,0,0,2,True,False,True,2
+B3,full_list,road,2520649160-1857128462-0,True,directed_movement,19,1,24,6,0,6,2,2,2,True,False,True,2
+B3,full_list,road,2520649160-2520649156-0,True,shared_intersection,19,1,55,37,55,2,0,0,2,True,True,False,2
+B3,full_list,road,2520649160-2520649156-0,True,directed_movement,19,1,23,5,0,5,1,2,2,True,True,False,2
+B3,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,shared_intersection,18,1,53,36,60,1,0,0,1,True,True,True,0
+B3,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,directed_movement,18,1,22,5,0,5,2,2,1,True,True,True,0
+B3,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,False,shared_intersection,18,1,53,36,60,1,0,0,1,True,True,True,0
+B3,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,False,directed_movement,18,1,22,5,0,5,2,2,1,True,True,True,0
+B3,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,True,shared_intersection,18,1,49,32,48,1,0,0,1,False,False,False,1
+B3,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,True,directed_movement,18,1,20,3,0,3,1,1,1,False,False,False,1
+B3,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,True,shared_intersection,18,1,53,36,60,1,0,0,1,False,False,False,1
+B3,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,True,directed_movement,18,1,22,5,0,5,2,2,1,False,False,False,1
+B3,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,True,shared_intersection,18,1,49,32,48,1,0,0,1,False,False,False,1
+B3,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,True,directed_movement,18,1,20,3,0,3,1,1,1,False,False,False,1
+B3,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,shared_intersection,18,1,49,32,48,1,0,0,1,False,False,False,1
+B3,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,directed_movement,18,1,20,3,0,3,1,1,1,False,False,False,1
+B3,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,shared_intersection,18,1,53,36,60,1,0,0,1,True,True,True,0
+B3,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,directed_movement,18,1,22,5,0,5,2,2,1,True,True,True,0
+B3,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,shared_intersection,18,1,49,32,48,1,0,0,1,True,True,True,0
+B3,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,directed_movement,18,1,20,3,0,3,1,1,1,True,True,True,0
+B3,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,True,shared_intersection,18,1,49,32,48,1,0,0,1,False,False,False,1
+B3,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,True,directed_movement,18,1,20,3,0,3,1,1,1,False,False,False,1
+B3,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,False,shared_intersection,18,1,49,32,48,1,0,0,1,True,True,True,0
+B3,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,False,directed_movement,18,1,20,3,0,3,1,1,1,True,True,True,0
+B4,circuit_only,none,,False,shared_intersection,6,1,6,1,0,1,0,0,1,True,True,False,0
+B4,circuit_only,none,,False,directed_movement,6,1,6,1,0,1,0,0,1,True,True,False,0
+B4,circuit_only,road,1849525862-1896207944-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1849525862-1896207944-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1896207944-2041524694-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1896207944-2041524694-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,2041524694-1948680830-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,2041524694-1948680830-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1948680830-1857128511-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1948680830-1857128511-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1857128511-5852587375-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,1857128511-5852587375-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,5852587375-1849525862-0,True,shared_intersection,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,circuit_only,road,5852587375-1849525862-0,True,directed_movement,5,1,4,0,0,0,0,0,0,False,False,False,0
+B4,full_list,none,,False,shared_intersection,22,1,67,46,72,2,0,0,2,True,True,True,2
+B4,full_list,none,,False,directed_movement,22,1,28,7,0,7,2,3,2,True,True,True,2
+B4,full_list,road,1849525862-1896207944-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,False,True,2
+B4,full_list,road,1849525862-1896207944-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,False,True,2
+B4,full_list,road,1849525862-5852587375-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,True,False,2
+B4,full_list,road,1849525862-5852587375-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,True,False,2
+B4,full_list,road,1857128511-1948680830-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,True,False,2
+B4,full_list,road,1857128511-1948680830-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,True,False,2
+B4,full_list,road,1857128511-5852587375-0,True,shared_intersection,21,1,62,42,66,2,0,0,2,True,False,True,2
+B4,full_list,road,1857128511-5852587375-0,True,directed_movement,21,1,26,6,0,6,2,2,2,True,False,True,2
+B4,full_list,road,1896207944-1849525862-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,True,False,2
+B4,full_list,road,1896207944-1849525862-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,True,False,2
+B4,full_list,road,1896207944-2041524694-0,True,shared_intersection,21,1,62,42,66,2,0,0,2,True,False,True,2
+B4,full_list,road,1896207944-2041524694-0,True,directed_movement,21,1,26,6,0,6,2,2,2,True,False,True,2
+B4,full_list,road,1948680830-1857128511-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,False,True,2
+B4,full_list,road,1948680830-1857128511-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,False,True,2
+B4,full_list,road,1948680830-2041524694-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,True,False,2
+B4,full_list,road,1948680830-2041524694-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,True,False,2
+B4,full_list,road,2041524694-1896207944-0,True,shared_intersection,21,1,62,42,66,2,0,0,2,True,True,False,2
+B4,full_list,road,2041524694-1896207944-0,True,directed_movement,21,1,26,6,0,6,2,2,2,True,True,False,2
+B4,full_list,road,2041524694-1948680830-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,False,True,2
+B4,full_list,road,2041524694-1948680830-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,False,True,2
+B4,full_list,road,5852587375-1849525862-0,True,shared_intersection,21,1,60,40,59,2,0,0,2,True,False,True,2
+B4,full_list,road,5852587375-1849525862-0,True,directed_movement,21,1,25,5,0,5,1,2,2,True,False,True,2
+B4,full_list,road,5852587375-1857128511-0,True,shared_intersection,21,1,62,42,66,2,0,0,2,True,True,False,2
+B4,full_list,road,5852587375-1857128511-0,True,directed_movement,21,1,26,6,0,6,2,2,2,True,True,False,2
+B4,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,True,shared_intersection,20,1,54,35,52,1,0,0,1,False,False,False,1
+B4,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,True,directed_movement,20,1,22,3,0,3,1,1,1,False,False,False,1
+B4,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,shared_intersection,20,1,54,35,52,1,0,0,1,False,False,False,1
+B4,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,directed_movement,20,1,22,3,0,3,1,1,1,False,False,False,1
+B4,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,False,shared_intersection,20,1,54,35,52,1,0,0,1,True,True,True,0
+B4,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,False,directed_movement,20,1,22,3,0,3,1,1,1,True,True,True,0
+B4,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,shared_intersection,20,1,54,35,52,1,0,0,1,True,True,True,0
+B4,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,directed_movement,20,1,22,3,0,3,1,1,1,True,True,True,0
+B4,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,shared_intersection,20,1,58,39,64,1,0,0,1,True,True,True,0
+B4,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,directed_movement,20,1,24,5,0,5,2,2,1,True,True,True,0
+B4,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,True,shared_intersection,20,1,54,35,52,1,0,0,1,False,False,False,1
+B4,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,True,directed_movement,20,1,22,3,0,3,1,1,1,False,False,False,1
+B4,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,shared_intersection,20,1,58,39,64,1,0,0,1,False,False,False,1
+B4,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,directed_movement,20,1,24,5,0,5,2,2,1,False,False,False,1
+B4,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,True,shared_intersection,20,1,58,39,64,1,0,0,1,False,False,False,1
+B4,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,True,directed_movement,20,1,24,5,0,5,2,2,1,False,False,False,1
+B4,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,True,shared_intersection,20,1,54,35,52,1,0,0,1,False,False,False,1
+B4,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,True,directed_movement,20,1,22,3,0,3,1,1,1,False,False,False,1
+B4,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,shared_intersection,20,1,58,39,64,1,0,0,1,True,True,True,0
+B4,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,directed_movement,20,1,24,5,0,5,2,2,1,True,True,True,0
+B4,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,False,shared_intersection,20,1,58,39,64,1,0,0,1,True,True,True,0
+B4,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,False,directed_movement,20,1,24,5,0,5,2,2,1,True,True,True,0
+B5,circuit_only,none,,False,shared_intersection,5,1,5,1,0,1,0,0,1,True,True,False,0
+B5,circuit_only,none,,False,directed_movement,5,1,5,1,0,1,0,0,1,True,True,False,0
+B5,circuit_only,road,1849525862-5852587375-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,1849525862-5852587375-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,5852587375-1857128511-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,5852587375-1857128511-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,1857128511-2520649156-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,1857128511-2520649156-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,2520649156-11727886518-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,2520649156-11727886518-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,11727886518-1849525862-0,True,shared_intersection,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,circuit_only,road,11727886518-1849525862-0,True,directed_movement,4,1,3,0,0,0,0,0,0,False,False,False,0
+B5,full_list,none,,False,shared_intersection,24,1,84,61,104,3,0,0,3,True,True,True,6
+B5,full_list,none,,False,directed_movement,24,1,36,13,0,13,4,6,3,True,True,True,6
+B5,full_list,road,1849525862-5852587375-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,False,True,6
+B5,full_list,road,1849525862-5852587375-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,False,True,6
+B5,full_list,road,1849525862-11727886518-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,True,False,6
+B5,full_list,road,1849525862-11727886518-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,True,False,6
+B5,full_list,road,1857128511-2520649156-0,True,shared_intersection,23,1,75,53,84,3,0,0,3,True,False,True,6
+B5,full_list,road,1857128511-2520649156-0,True,directed_movement,23,1,32,10,0,10,2,5,3,True,False,True,6
+B5,full_list,road,1857128511-5852587375-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,True,False,6
+B5,full_list,road,1857128511-5852587375-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,True,False,6
+B5,full_list,road,2520649156-1857128511-0,True,shared_intersection,23,1,75,53,84,3,0,0,3,True,True,False,6
+B5,full_list,road,2520649156-1857128511-0,True,directed_movement,23,1,32,10,0,10,2,5,3,True,True,False,6
+B5,full_list,road,2520649156-11727886518-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,False,True,6
+B5,full_list,road,2520649156-11727886518-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,False,True,6
+B5,full_list,road,5852587375-1849525862-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,True,False,6
+B5,full_list,road,5852587375-1849525862-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,True,False,6
+B5,full_list,road,5852587375-1857128511-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,False,True,6
+B5,full_list,road,5852587375-1857128511-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,False,True,6
+B5,full_list,road,11727886518-1849525862-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,False,True,6
+B5,full_list,road,11727886518-1849525862-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,False,True,6
+B5,full_list,road,11727886518-2520649156-0,True,shared_intersection,23,1,77,55,91,3,0,0,3,True,True,False,6
+B5,full_list,road,11727886518-2520649156-0,True,directed_movement,23,1,33,11,0,11,3,5,3,True,True,False,6
+B5,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,shared_intersection,22,1,71,50,84,2,0,0,2,True,True,True,2
+B5,full_list,street,1849525862-1896207944-0 1896207944-1849525862-0,False,directed_movement,22,1,30,9,0,9,3,4,2,True,True,True,2
+B5,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,shared_intersection,22,1,71,50,84,2,0,0,2,False,False,False,3
+B5,full_list,street,1849525862-5852587375-0 5852587375-1849525862-0,True,directed_movement,22,1,30,9,0,9,3,4,2,False,False,False,3
+B5,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,shared_intersection,22,1,71,50,84,2,0,0,2,False,False,False,3
+B5,full_list,street,1849525862-11727886518-0 11727886518-1849525862-0,True,directed_movement,22,1,30,9,0,9,3,4,2,False,False,False,3
+B5,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,shared_intersection,22,1,71,50,84,2,0,0,2,True,True,True,2
+B5,full_list,street,1857128462-1948680830-0 1948680830-1857128462-0,False,directed_movement,22,1,30,9,0,9,3,4,2,True,True,True,2
+B5,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,shared_intersection,22,1,75,54,96,2,0,0,2,True,True,True,2
+B5,full_list,street,1857128462-2520649160-0 2520649160-1857128462-0,False,directed_movement,22,1,32,11,0,11,4,5,2,True,True,True,2
+B5,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,shared_intersection,22,1,67,46,72,2,0,0,2,True,True,True,2
+B5,full_list,street,1857128511-1948680830-0 1948680830-1857128511-0,False,directed_movement,22,1,28,7,0,7,2,3,2,True,True,True,2
+B5,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,shared_intersection,22,1,67,46,72,2,0,0,2,False,False,False,3
+B5,full_list,street,1857128511-2520649156-0 2520649156-1857128511-0,True,directed_movement,22,1,28,7,0,7,2,3,2,False,False,False,3
+B5,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,shared_intersection,22,1,71,50,84,2,0,0,2,False,False,False,3
+B5,full_list,street,1857128511-5852587375-0 5852587375-1857128511-0,True,directed_movement,22,1,30,9,0,9,3,4,2,False,False,False,3
+B5,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,shared_intersection,22,1,75,54,96,2,0,0,2,True,True,True,2
+B5,full_list,street,1896207944-2041524694-0 2041524694-1896207944-0,False,directed_movement,22,1,32,11,0,11,4,5,2,True,True,True,2
+B5,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,shared_intersection,22,1,71,50,84,2,0,0,2,True,True,True,2
+B5,full_list,street,1948680830-2041524694-0 2041524694-1948680830-0,False,directed_movement,22,1,30,9,0,9,3,4,2,True,True,True,2
+B5,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,shared_intersection,22,1,71,50,84,2,0,0,2,True,True,True,2
+B5,full_list,street,2520649156-2520649160-0 2520649160-2520649156-0,False,directed_movement,22,1,30,9,0,9,3,4,2,True,True,True,2
+B5,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,shared_intersection,22,1,71,50,84,2,0,0,2,False,False,False,3
+B5,full_list,street,2520649156-11727886518-0 11727886518-2520649156-0,True,directed_movement,22,1,30,9,0,9,3,4,2,False,False,False,3

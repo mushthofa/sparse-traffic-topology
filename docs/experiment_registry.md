@@ -10,7 +10,8 @@ The [post-DR-02 roadmap](research/roadmap.md) defines execution order and accept
 | E03 | Graph reconstruction CV | MAE/RMSE/R2 by sample density |
 | E04 | Spatial-block / road-class CV | generalization metrics |
 | E05 | Topology fidelity under sparse sensing | diagram distances, Betti curves, pTHI error |
-| E06 pilot | Bandung observed-support audit ([report](experiments/e06_pilot_report.md)); awaiting review and PI decision | state support table, intervals, support map |
+| E06 pilot | Bandung observed-support audit ([report](experiments/e06_pilot_report.md)); merged in [PR #8](https://github.com/mushthofa/sparse-traffic-topology/pull/8) | state support table, intervals, support map |
+| Sampling design | Connected Bandung corridors for future measurement ([report](experiments/bandung_sampling_design.md)); awaiting review and PI decision | candidate table, road list, synthetic H1, missing-link tests, schedule |
 | E06 | Bandung 21-state persistent topology | D0/D1, TP0/TP1, pTHI, distance matrix |
 | E07 | Topological road criticality | C_topo rankings/maps |
 | E08 | Blockage validation | OD delay, efficiency loss, rank metrics |
@@ -20,6 +21,6 @@ The [post-DR-02 roadmap](research/roadmap.md) defines execution order and accept
 
 ## Active milestone
 
-**E06 Bandung feasibility pilot** — implementation submitted for technical review in [PR #8](https://github.com/mushthofa/sparse-traffic-topology/pull/8) against [Issue #7](https://github.com/mushthofa/sparse-traffic-topology/issues/7). The linked PR tracks review progress. Record the PI decision and next action here after scientific review.
+**Bandung connected sampling design** — submitted for technical review against [Issue #10](https://github.com/mushthofa/sparse-traffic-topology/issues/10). It follows the E06 pilot, which found no adjacent measured roads. The PI approves the corridor and schedule before any collection. Record that decision and the next action here.
 
 Every experiment must save its configuration, seed, metrics, and software version information.
