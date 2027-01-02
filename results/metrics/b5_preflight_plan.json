@@ -1,0 +1,119 @@
+{
+  "b1_roads_per_pass": {
+    "am_peak": 10,
+    "late_morning": 10
+  },
+  "base_sha": "bb64fa0bcaa39bdda61e70c9a2e2a2b43951fa60",
+  "config": {
+    "alignment": {
+      "tolerance_m": 20.0
+    },
+    "approval": {
+      "date": null,
+      "max_requests": null,
+      "max_retries_per_query": null,
+      "reference": null,
+      "terms_reference": null
+    },
+    "base_config": "config/default.yaml",
+    "candidate": "B5",
+    "experiment_id": "b5-preflight",
+    "inputs": {
+      "design": "docs/experiments/bandung_sampling_design.md",
+      "map": "results/figures/sampling_corridors.svg",
+      "road_list": "results/tables/sampling_road_list.csv",
+      "topology": "results/metrics/sampling_topology.json"
+    },
+    "issue": 10,
+    "osm_check": {
+      "endpoint": "https://overpass-api.de/api/interpreter"
+    },
+    "provider": {
+      "body": {
+        "computeAlternativeRoutes": false,
+        "languageCode": "en",
+        "routingPreference": "TRAFFIC_AWARE_OPTIMAL",
+        "travelMode": "DRIVE",
+        "units": "METRIC"
+      },
+      "credential_variable": "GOOGLE_MAPS_API_KEY",
+      "endpoint": "https://routes.googleapis.com/directions/v2:computeRoutes",
+      "name": "Google Maps Platform",
+      "product": "Routes API, Compute Routes",
+      "retry_wait_s": 3,
+      "timeout_s": 20
+    },
+    "retention": {
+      "compare_route_with_osm": false,
+      "store_time_and_distance": false
+    },
+    "schedule": {
+      "hard_stop_min": 10,
+      "passes": [
+        {
+          "name": "am_peak",
+          "regime": "peak",
+          "start": "07:00"
+        },
+        {
+          "name": "late_morning",
+          "regime": "off_peak",
+          "start": "10:00"
+        }
+      ],
+      "proposed_date": "2027-01-07",
+      "start_tolerance_min": 10,
+      "target_duration_min": 5,
+      "timezone": "Asia/Jakarta"
+    }
+  },
+  "date_is_approved": false,
+  "distinct_roads_per_pass": {
+    "am_peak": 24,
+    "late_morning": 24
+  },
+  "example_request_body": {
+    "computeAlternativeRoutes": false,
+    "destination": {
+      "location": {
+        "latLng": {
+          "latitude": -6.9076023,
+          "longitude": 107.6165215
+        }
+      }
+    },
+    "languageCode": "en",
+    "origin": {
+      "location": {
+        "latLng": {
+          "latitude": -6.9074272,
+          "longitude": 107.6170441
+        }
+      }
+    },
+    "routingPreference": "TRAFFIC_AWARE_OPTIMAL",
+    "travelMode": "DRIVE",
+    "units": "METRIC"
+  },
+  "experiment_id": "b5-preflight",
+  "input_sha256": {
+    "docs/experiments/bandung_sampling_design.md": "0317cfafa51e877b2a72a2f2648bd6f6c000442d82d28927b10085357093f26c",
+    "results/figures/sampling_corridors.svg": "9edabc4e0b2f324cb56c06b565d5752bb22898a2b81471147110df9f8a617ced",
+    "results/metrics/sampling_topology.json": "2925dd6a0b913153124e868c6d0307359b3689a666c306b1ff5274f18c5795c5",
+    "results/tables/sampling_road_list.csv": "01ee20c7cb53bee4eb41190a8ac904ff588eb833ee8995aee00cc11317f9e236"
+  },
+  "issue": 10,
+  "mode": "dry run: no request was sent",
+  "qc_bounds_inclusive": {
+    "route_ratio_max": 1.5,
+    "route_ratio_min": 0.7
+  },
+  "scheduled_queries": 48,
+  "seed": 42,
+  "seed_note": "no stochastic step",
+  "software": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "python": "3.14.4"
+  }
+}
